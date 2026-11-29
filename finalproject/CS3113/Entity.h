@@ -43,6 +43,9 @@ private:
     bool mIsCollidingRight  = false;
     bool mIsCollidingLeft   = false;
 
+    float mPatrolMinX = -1000.0f;  
+    float mPatrolMaxX =  1000.0f;
+
     EntityStatus mEntityStatus = ACTIVE;
     EntityType   mEntityType;
 
@@ -176,6 +179,8 @@ public:
         { mAIState = newState;                     }
     void setAIType(AIType newType)
         { mAIType = newType;                       }
+    
+    void setPatrolRange(float minX, float maxX) { mPatrolMinX = minX; mPatrolMaxX = maxX; }
 };
 
 #endif // ENTITY_H

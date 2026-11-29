@@ -53,37 +53,37 @@ void Entity::checkCollisionY(
     Entity *collidableEntities, int collisionCheckCount
 )
 {
-    for (int i = 0; i < collisionCheckCount; i++)
-    {
-        Entity *collidableEntity = &collidableEntities[i];
+    // for (int i = 0; i < collisionCheckCount; i++)
+    // {
+    //     Entity *collidableEntity = &collidableEntities[i];
 
-        if (isColliding(collidableEntity))
-        {
-            float yDistance = fabs(mPosition.y - collidableEntity->mPosition.y);
-            float yOverlap  = fabs(
-                yDistance - (mColliderDimensions.y / 2.0f) -
-                (collidableEntity->mColliderDimensions.y / 2.0f)
-            );
+    //     if (isColliding(collidableEntity))
+    //     {
+    //         float yDistance = fabs(mPosition.y - collidableEntity->mPosition.y);
+    //         float yOverlap  = fabs(
+    //             yDistance - (mColliderDimensions.y / 2.0f) -
+    //             (collidableEntity->mColliderDimensions.y / 2.0f)
+    //         );
 
-            // STEP 3: "Unclip" ourselves from the other entity, and zero our
-            //         vertical velocity.
-            if (mVelocity.y > 0)
-            {
-                mPosition.y        -= yOverlap;
-                mVelocity.y         = 0;
-                mIsCollidingBottom  = true;
-            }
-            else if (mVelocity.y < 0)
-            {
-                mPosition.y     += yOverlap;
-                mVelocity.y      = 0;
-                mIsCollidingTop  = true;
+    //         // STEP 3: "Unclip" ourselves from the other entity, and zero our
+    //         //         vertical velocity.
+    //         if (mVelocity.y > 0)
+    //         {
+    //             mPosition.y        -= yOverlap;
+    //             mVelocity.y         = 0;
+    //             mIsCollidingBottom  = true;
+    //         }
+    //         else if (mVelocity.y < 0)
+    //         {
+    //             mPosition.y     += yOverlap;
+    //             mVelocity.y      = 0;
+    //             mIsCollidingTop  = true;
 
-                if (collidableEntity->mEntityType == BLOCK)
-                    collidableEntity->deactivate();
-            }
-        }
-    }
+    //             if (collidableEntity->mEntityType == BLOCK)
+    //                 collidableEntity->deactivate();
+    //         }
+    //     }
+    // }
 }
 
 void Entity::checkCollisionX(
@@ -237,23 +237,34 @@ void Entity::animate(float deltaTime)
     }
 }
 
-void Entity::AIWander() { moveLeft(); }
+void Entity::AIWander() 
+{ 
+    if      (mPosition.x <= mPatrolMinX) moveRight();
+    else if (mPosition.x >= mPatrolMaxX) moveLeft();
+    else if (mMovement.x == 0.0f)        moveLeft(); 
+
+}
 
 void Entity::AIFollow(Entity *target)
 {
     switch (mAIState)
     {
     case IDLE:
+        // If the player approaches...
         if (Vector2Distance(mPosition, target->getPosition()) < 250.0f)
-            mAIState = WALKING;
+            // Switch to walking
+                mAIState = WALKING;
+
         break;
-
     case WALKING:
-        if (mPosition.x > target->getPosition().x)
-            moveLeft();
-        else
-            moveRight();
+        // Depending on where the player is in respect to their x-position
+        // change direction of the NPC
+        if (mPosition.x > target->getPosition().x) moveLeft();
+        else                                       moveRight();
 
+        if (mPosition.x <= mPatrolMinX && mMovement.x < 0.0f) mMovement.x = 0.0f;
+        if (mPosition.x >= mPatrolMaxX && mMovement.x > 0.0f) mMovement.x = 0.0f;
+        break;
     default:
         break;
     }

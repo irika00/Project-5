@@ -27,20 +27,23 @@ void LevelA::initialise()
 
     /* ----------- PROTAGONIST ----------- */
     std::map<Direction, std::vector<int>> xochitlAnimationAtlas = {
-        { DOWN,  {  1,  2,  3,  3,  3,  3,  3,  3 }},
-        { LEFT,  {  8,  9, 10, 11, 12, 13, 14, 15 }},
-        { UP,    {1,  2,  3,  3,  3,  3,  3,  3 }},
-        { RIGHT, { 71, 41, 42, 43, 44, 45, 46, 47 }},
+        { DOWN,  {  3,  3,  3,  3,  3,  3,   }},
+        { LEFT,  {  57,  58, 59, 60, 61, 62 }},
+        { UP,    { 3,  3,  3,  3,  3,  3,  }},
+        { RIGHT, { 71, 72, 73, 74, 75, 76}},
+        // { RIGHT,    { 3,  3,  3,  3,  3,  3,  }},
+        // { LEFT,    { 3,  3,  3,  3,  3,  3,  }},
+        // { RIGHT_RUN, { 71, 41, 42, 43, 44, 45, 46, 47 }},
     };
 
-    float sizeRatio = 48.0f / 64.0f;
+    float sizeRatio = 30.0f / 64.0f; //48.0f / 64.0f;
 
     mGameState.xochitl = new Entity(
         { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
-        { 250.0f * sizeRatio, 250.0f },              // scale
+        { 250.0f * sizeRatio, 250.0f * sizeRatio},              // scale
         "assets/game/cat1.png",                      // texture file address
         ATLAS,                                       // single image or atlas?
-        { 6, 8 },                                    // atlas dimensions
+        { 72, 14}  ,                              // atlas dimensions
         xochitlAnimationAtlas,                       // actual atlas
         PLAYER                                       // entity type
     );
@@ -51,6 +54,33 @@ void LevelA::initialise()
         mGameState.xochitl->getScale().y / 3.0f
     });
     mGameState.xochitl->setAcceleration({ 0.0f, ACCELERATION_OF_GRAVITY });
+
+    std::map<Direction, std::vector<int>> treeAnimationAtlas = {
+        { RIGHT, { 0, 1, 2, 3 } },
+        { LEFT,  { 0, 1, 2, 3 } },
+    };
+
+    // mGameState.tree = new Entity(
+    //     {  mOrigin.x - 900.0f, mOrigin.y + 200.0f }, // position
+    //     { 120.0f, 120.0f },             // scale
+    //     "assets/game/tree.png",                     // texture file address
+    //     SINGLE,                                      // single image or atlas?
+    //     { 1, 4},                                   // atlas dimensions
+    //     treeAnimationAtlas,                      // actual atlas
+    //     NPC                                      // entity type
+    // );
+
+
+    // mGameState.tree->setAIType(WANDERER);
+    // mGameState.tree->setAIState(IDLE);
+    // mGameState.tree->setSpeed(Entity::DEFAULT_SPEED * 0.50f);
+    // mGameState.tree->setColliderDimensions({
+    //     mGameState.tree->getScale().x / 2.0f,
+    //     mGameState.tree->getScale().y / 2.0f
+    // });
+    
+
+    
 }
 
 void LevelA::update(float deltaTime)
@@ -65,6 +95,14 @@ void LevelA::update(float deltaTime)
         0               // col. entity count
     );
 
+    // mGameState.tree->update(
+    //     deltaTime,      // delta time / fixed timestep
+    //     nullptr,        // player
+    //     mGameState.map, // map
+    //     nullptr,        // collidable entities
+    //     0               // col. entity count
+    // );
+
     if (mGameState.xochitl->getPosition().y > END_GAME_THRESHOLD) mGameState.nextSceneID = LEVEL_B;
 }
 
@@ -72,8 +110,10 @@ void LevelA::render()
 {
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
-    // mGameState.xochitl->render();
+    
     mGameState.map->render();
+    mGameState.xochitl->render();
+    mGameState.tree->render();
 }
 
 void LevelA::shutdown()

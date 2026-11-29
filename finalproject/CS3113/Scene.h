@@ -5,10 +5,25 @@
 
 struct GameState
 {
+
+    //cat for now
     Entity *xochitl;
+
+    //ignore
+    Entity *tree;
+
+    //fruits
+
+    Entity *mushroom;
+    Entity *pumpkin;
+    Entity *beet;
+
+    //map
     Map    *map;
 
     Music bgm;
+
+    //ignore sound
     Sound jumpSound;
 
     SceneID nextSceneID;

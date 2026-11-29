@@ -63,12 +63,12 @@ void processInput()
     if      (IsKeyDown(KEY_A)) gCurrentScene->getState().xochitl->moveLeft();
     else if (IsKeyDown(KEY_D)) gCurrentScene->getState().xochitl->moveRight();
 
-    if (IsKeyPressed(KEY_W) && 
-        gCurrentScene->getState().xochitl->isCollidingBottom())
-    {
-        gCurrentScene->getState().xochitl->jump();
-        PlaySound(gCurrentScene->getState().jumpSound);
-    }
+    // if (IsKeyPressed(KEY_W) && 
+    //     gCurrentScene->getState().xochitl->isCollidingBottom())
+    // {
+    //     gCurrentScene->getState().xochitl->jump();
+    //     PlaySound(gCurrentScene->getState().jumpSound);
+    // }
 
     if (GetLength(gCurrentScene->getState().xochitl->getMovement()) > 1.0f) 
         gCurrentScene->getState().xochitl->normaliseMovement();
