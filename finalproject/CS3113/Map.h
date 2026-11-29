@@ -41,6 +41,9 @@ public:
     void build();
     void render();
     bool isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap);
+    bool    pixelToCell(Vector2 pixel, int *col, int *row) const;
+    Vector2 cellToPixel(int col, int row) const;
+    bool    isPlantable(int col, int row) const;
 
     int           getMapColumns()     const { return mMapColumns;     }
     int           getMapRows()        const { return mMapRows;        }

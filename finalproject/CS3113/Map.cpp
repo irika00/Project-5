@@ -82,6 +82,7 @@ void Map::render()
     }
 }
 
+//not used
 bool Map::isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap)
 {
     // *xOverlap = 0.0f;
@@ -111,4 +112,31 @@ bool Map::isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap)
     // *yOverlap = fmaxf(0.0f, (mTileSize / 2.0f) - fabs(position.y - tileCentreY));
 
     return true;
+}
+
+bool Map::pixelToCell(Vector2 pixel, int *col, int *row) const
+{
+    if (pixel.x < mLeftBoundary || pixel.x >= mRightBoundary ||
+        pixel.y < mTopBoundary  || pixel.y >= mBottomBoundary)
+        return false;
+
+    *col = (int) floorf((pixel.x - mLeftBoundary) / mTileSize);
+    *row = (int) floorf((pixel.y - mTopBoundary)  / mTileSize);
+    return true;
+}
+
+Vector2 Map::cellToPixel(int col, int row) const
+{
+    return { mLeftBoundary + (col + 0.5f) * mTileSize,
+             mTopBoundary  + (row + 0.5f) * mTileSize };
+}
+
+bool Map::isPlantable(int col, int row) const
+{
+    if (col < 0 || col >= mMapColumns || row < 0 || row >= mMapRows)
+        return false;
+
+    if (row < 2) return false; // card bar rows
+
+    return mLevelData[row * mMapColumns + col] == 26;
 }

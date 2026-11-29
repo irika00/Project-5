@@ -182,6 +182,20 @@ void LevelA::render()
 
     
     mGameState.map->render();
+
+    int col, row;
+    if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
+        mGameState.map->isPlantable(col, row))
+    {
+        float     tile   = mGameState.map->getTileSize();
+        Vector2   centre = mGameState.map->cellToPixel(col, row);
+        Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
+                            tile, tile };
+
+        DrawRectangleLinesEx(cell, 3.0f, YELLOW);
+    }
+
+
     mGameState.xochitl->render();
     mGameState.beet->render();
     mGameState.mushroom->render();
