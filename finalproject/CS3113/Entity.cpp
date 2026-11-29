@@ -37,7 +37,7 @@ Entity::Entity(
     : mPosition{ position }, mVelocity{ 0.0f, 0.0f },
       mAcceleration{ 0.0f, 0.0f }, mMovement{ 0.0f, 0.0f }, mScale{ scale },
       mColliderDimensions{ scale }, mTexture{ LoadTexture(textureFilepath) },
-      mTextureType{ ATLAS }, mSpriteSheetDimensions{ spriteSheetDimensions },
+      mTextureType{ textureType }, mSpriteSheetDimensions{ spriteSheetDimensions },
       mAnimationAtlas{ animationAtlas }, mDirection{ RIGHT },
       mAnimationIndices{ animationAtlas.at(RIGHT) },
       mFrameSpeed{ DEFAULT_FRAME_SPEED }, mAngle{ 0.0f },

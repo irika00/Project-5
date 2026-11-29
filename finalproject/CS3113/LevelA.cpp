@@ -36,7 +36,7 @@ void LevelA::initialise()
         // { RIGHT_RUN, { 71, 41, 42, 43, 44, 45, 46, 47 }},
     };
 
-    float sizeRatio = 30.0f / 64.0f; //48.0f / 64.0f;
+    float sizeRatio = 48.0f / 64.0f; //48.0f / 64.0f;
 
     mGameState.xochitl = new Entity(
         { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
@@ -48,12 +48,12 @@ void LevelA::initialise()
         PLAYER                                       // entity type
     );
 
-    mGameState.xochitl->setJumpingPower(550.0f);
+    // mGameState.xochitl->setJumpingPower(550.0f);
     mGameState.xochitl->setColliderDimensions({
         mGameState.xochitl->getScale().x / 3.5f,
         mGameState.xochitl->getScale().y / 3.0f
     });
-    mGameState.xochitl->setAcceleration({ 0.0f, ACCELERATION_OF_GRAVITY });
+    // mGameState.xochitl->setAcceleration({ 0.0f, ACCELERATION_OF_GRAVITY });
 
     std::map<Direction, std::vector<int>> treeAnimationAtlas = {
         { RIGHT, { 0, 1, 2, 3 } },
@@ -78,6 +78,76 @@ void LevelA::initialise()
     //     mGameState.tree->getScale().x / 2.0f,
     //     mGameState.tree->getScale().y / 2.0f
     // });
+
+    std::map<Direction, std::vector<int>> mAnimationAtlas = {
+        { RIGHT, { 10, 11, 12, 13, 14 } },
+        { LEFT,  { 23, 28, 28, 28, 28} },
+    };
+
+
+    mGameState.mushroom = new Entity(
+        { mOrigin.x - 100.0f, mOrigin.y - 200.0f }, // position
+        { 50.0f, 50.0f },             // scale
+        "assets/game/mushroom.png",                     // texture file address
+        SINGLE,                                      // single image or atlas?
+        { 5, 10},                                   // atlas dimensions
+        mAnimationAtlas,                      // actual atlas
+        NPC                                      // entity type
+    );
+
+    mGameState.mushroom->setColliderDimensions({
+        mGameState.mushroom->getScale().x / 2.0f,
+        mGameState.mushroom->getScale().y / 2.0f
+    });
+
+    mGameState.mushroom->setSpeed(0.0f);
+
+    std::map<Direction, std::vector<int>> bAnimationAtlas = {
+        { RIGHT, { 10, 11, 12, 13, 14 } },
+        { LEFT,  { 23, 28, 28, 28, 28} },
+    };
+
+
+    mGameState.beet = new Entity(
+        { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
+        { 50.0f, 50.0f },             // scale
+        "assets/game/beet.png",                     // texture file address
+        SINGLE,                                      // single image or atlas?
+        { 5, 10},                                   // atlas dimensions
+        bAnimationAtlas,                      // actual atlas
+        NPC                                      // entity type
+    );
+
+    mGameState.beet->setColliderDimensions({
+        mGameState.beet->getScale().x / 2.0f,
+        mGameState.beet->getScale().y / 2.0f
+    });
+
+    mGameState.beet->setSpeed(0.0f);
+
+
+    std::map<Direction, std::vector<int>> pAnimationAtlas = {
+        { RIGHT, { 10, 11, 12, 13, 14 } },
+        { LEFT,  { 23, 28, 28, 28, 28} },
+    };
+
+
+    mGameState.pumpkin = new Entity(
+        { mOrigin.x - 500.0f, mOrigin.y - 200.0f }, // position
+        { 50.0f, 50.0f },             // scale
+        "assets/game/pumpkin.png",                     // texture file address
+        SINGLE,                                      // single image or atlas?
+        { 5, 10},                                   // atlas dimensions
+        pAnimationAtlas,                      // actual atlas
+        NPC                                      // entity type
+    );
+
+    mGameState.pumpkin->setColliderDimensions({
+        mGameState.pumpkin->getScale().x / 2.0f,
+        mGameState.pumpkin->getScale().y / 2.0f
+    });
+
+    mGameState.pumpkin->setSpeed(0.0f);
     
 
     
@@ -95,7 +165,7 @@ void LevelA::update(float deltaTime)
         0               // col. entity count
     );
 
-    // mGameState.tree->update(
+    // mGameState.beet->update(
     //     deltaTime,      // delta time / fixed timestep
     //     nullptr,        // player
     //     mGameState.map, // map
@@ -113,7 +183,10 @@ void LevelA::render()
     
     mGameState.map->render();
     mGameState.xochitl->render();
-    mGameState.tree->render();
+    mGameState.beet->render();
+    mGameState.mushroom->render();
+    mGameState.pumpkin->render();
+    // mGameState.tree->render();
 }
 
 void LevelA::shutdown()
@@ -122,6 +195,12 @@ void LevelA::shutdown()
     mGameState.xochitl = nullptr;
     delete mGameState.map;
     mGameState.map = nullptr;
+    delete mGameState.beet;
+    mGameState.beet = nullptr;
+    delete mGameState.mushroom;
+    mGameState.mushroom = nullptr;
+    delete mGameState.pumpkin;
+    mGameState.pumpkin= nullptr;
 
     UnloadMusicStream(mGameState.bgm);
     mGameState.bgm = {};
