@@ -25,146 +25,174 @@ void LevelA::initialise()
         mOrigin                      // in-game origin
     );
 
-    /* ----------- PROTAGONIST ----------- */
-    std::map<Direction, std::vector<int>> xochitlAnimationAtlas = {
-        { DOWN,  {  3,  3,  3,  3,  3,  3,   }},
-        { LEFT,  {  57,  58, 59, 60, 61, 62 }},
-        { UP,    { 3,  3,  3,  3,  3,  3,  }},
-        { RIGHT, { 71, 72, 73, 74, 75, 76}},
-        // { RIGHT,    { 3,  3,  3,  3,  3,  3,  }},
-        // { LEFT,    { 3,  3,  3,  3,  3,  3,  }},
-        // { RIGHT_RUN, { 71, 41, 42, 43, 44, 45, 46, 47 }},
-    };
+    // /* ----------- PROTAGONIST ----------- */
+    // std::map<Direction, std::vector<int>> xochitlAnimationAtlas = {
+    //     { DOWN,  {  3,  3,  3,  3,  3,  3,   }},
+    //     { LEFT,  {  57,  58, 59, 60, 61, 62 }},
+    //     { UP,    { 3,  3,  3,  3,  3,  3,  }},
+    //     { RIGHT, { 71, 72, 73, 74, 75, 76}},
+    //     // { RIGHT,    { 3,  3,  3,  3,  3,  3,  }},
+    //     // { LEFT,    { 3,  3,  3,  3,  3,  3,  }},
+    //     // { RIGHT_RUN, { 71, 41, 42, 43, 44, 45, 46, 47 }},
+    // };
 
-    float sizeRatio = 48.0f / 64.0f; //48.0f / 64.0f;
+    // float sizeRatio = 48.0f / 64.0f; //48.0f / 64.0f;
 
-    mGameState.xochitl = new Entity(
-        { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
-        { 250.0f * sizeRatio, 250.0f * sizeRatio},              // scale
-        "assets/game/cat1.png",                      // texture file address
-        ATLAS,                                       // single image or atlas?
-        { 72, 14}  ,                              // atlas dimensions
-        xochitlAnimationAtlas,                       // actual atlas
-        PLAYER                                       // entity type
-    );
+    // mGameState.xochitl = new Entity(
+    //     { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
+    //     { 250.0f * sizeRatio, 250.0f * sizeRatio},              // scale
+    //     "assets/game/cat1.png",                      // texture file address
+    //     ATLAS,                                       // single image or atlas?
+    //     { 72, 14}  ,                              // atlas dimensions
+    //     xochitlAnimationAtlas,                       // actual atlas
+    //     PLAYER                                       // entity type
+    // );
 
-    // mGameState.xochitl->setJumpingPower(550.0f);
-    mGameState.xochitl->setColliderDimensions({
-        mGameState.xochitl->getScale().x / 3.5f,
-        mGameState.xochitl->getScale().y / 3.0f
-    });
-    // mGameState.xochitl->setAcceleration({ 0.0f, ACCELERATION_OF_GRAVITY });
+    // // mGameState.xochitl->setJumpingPower(550.0f);
+    // mGameState.xochitl->setColliderDimensions({
+    //     mGameState.xochitl->getScale().x / 3.5f,
+    //     mGameState.xochitl->getScale().y / 3.0f
+    // });
+    // // mGameState.xochitl->setAcceleration({ 0.0f, ACCELERATION_OF_GRAVITY });
 
-    std::map<Direction, std::vector<int>> treeAnimationAtlas = {
-        { RIGHT, { 0, 1, 2, 3 } },
-        { LEFT,  { 0, 1, 2, 3 } },
-    };
+    // std::map<Direction, std::vector<int>> treeAnimationAtlas = {
+    //     { RIGHT, { 0, 1, 2, 3 } },
+    //     { LEFT,  { 0, 1, 2, 3 } },
+    // };
 
-    // mGameState.tree = new Entity(
-    //     {  mOrigin.x - 900.0f, mOrigin.y + 200.0f }, // position
-    //     { 120.0f, 120.0f },             // scale
-    //     "assets/game/tree.png",                     // texture file address
+    // // mGameState.tree = new Entity(
+    // //     {  mOrigin.x - 900.0f, mOrigin.y + 200.0f }, // position
+    // //     { 120.0f, 120.0f },             // scale
+    // //     "assets/game/tree.png",                     // texture file address
+    // //     SINGLE,                                      // single image or atlas?
+    // //     { 1, 4},                                   // atlas dimensions
+    // //     treeAnimationAtlas,                      // actual atlas
+    // //     NPC                                      // entity type
+    // // );
+
+
+    // // mGameState.tree->setAIType(WANDERER);
+    // // mGameState.tree->setAIState(IDLE);
+    // // mGameState.tree->setSpeed(Entity::DEFAULT_SPEED * 0.50f);
+    // // mGameState.tree->setColliderDimensions({
+    // //     mGameState.tree->getScale().x / 2.0f,
+    // //     mGameState.tree->getScale().y / 2.0f
+    // // });
+
+    // std::map<Direction, std::vector<int>> mAnimationAtlas = {
+    //     { RIGHT, { 10, 11, 12, 13, 14 } },
+    //     { LEFT,  { 23, 28, 28, 28, 28} },
+    // };
+
+
+    // mGameState.mushroom = new Entity(
+    //     { mOrigin.x - 100.0f, mOrigin.y - 200.0f }, // position
+    //     { 50.0f, 50.0f },             // scale
+    //     "assets/game/mushroom.png",                     // texture file address
     //     SINGLE,                                      // single image or atlas?
-    //     { 1, 4},                                   // atlas dimensions
-    //     treeAnimationAtlas,                      // actual atlas
+    //     { 5, 10},                                   // atlas dimensions
+    //     mAnimationAtlas,                      // actual atlas
     //     NPC                                      // entity type
     // );
 
-
-    // mGameState.tree->setAIType(WANDERER);
-    // mGameState.tree->setAIState(IDLE);
-    // mGameState.tree->setSpeed(Entity::DEFAULT_SPEED * 0.50f);
-    // mGameState.tree->setColliderDimensions({
-    //     mGameState.tree->getScale().x / 2.0f,
-    //     mGameState.tree->getScale().y / 2.0f
+    // mGameState.mushroom->setColliderDimensions({
+    //     mGameState.mushroom->getScale().x / 2.0f,
+    //     mGameState.mushroom->getScale().y / 2.0f
     // });
 
-    std::map<Direction, std::vector<int>> mAnimationAtlas = {
-        { RIGHT, { 10, 11, 12, 13, 14 } },
-        { LEFT,  { 23, 28, 28, 28, 28} },
-    };
+    // mGameState.mushroom->setSpeed(0.0f);
+
+    // std::map<Direction, std::vector<int>> bAnimationAtlas = {
+    //     { RIGHT, { 10, 11, 12, 13, 14 } },
+    //     { LEFT,  { 23, 28, 28, 28, 28} },
+    // };
 
 
-    mGameState.mushroom = new Entity(
-        { mOrigin.x - 100.0f, mOrigin.y - 200.0f }, // position
-        { 50.0f, 50.0f },             // scale
-        "assets/game/mushroom.png",                     // texture file address
-        SINGLE,                                      // single image or atlas?
-        { 5, 10},                                   // atlas dimensions
-        mAnimationAtlas,                      // actual atlas
-        NPC                                      // entity type
-    );
+    // mGameState.beet = new Entity(
+    //     { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
+    //     { 50.0f, 50.0f },             // scale
+    //     "assets/game/beet.png",                     // texture file address
+    //     SINGLE,                                      // single image or atlas?
+    //     { 5, 10},                                   // atlas dimensions
+    //     bAnimationAtlas,                      // actual atlas
+    //     NPC                                      // entity type
+    // );
 
-    mGameState.mushroom->setColliderDimensions({
-        mGameState.mushroom->getScale().x / 2.0f,
-        mGameState.mushroom->getScale().y / 2.0f
-    });
+    // mGameState.beet->setColliderDimensions({
+    //     mGameState.beet->getScale().x / 2.0f,
+    //     mGameState.beet->getScale().y / 2.0f
+    // });
 
-    mGameState.mushroom->setSpeed(0.0f);
-
-    std::map<Direction, std::vector<int>> bAnimationAtlas = {
-        { RIGHT, { 10, 11, 12, 13, 14 } },
-        { LEFT,  { 23, 28, 28, 28, 28} },
-    };
+    // mGameState.beet->setSpeed(0.0f);
 
 
-    mGameState.beet = new Entity(
-        { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
-        { 50.0f, 50.0f },             // scale
-        "assets/game/beet.png",                     // texture file address
-        SINGLE,                                      // single image or atlas?
-        { 5, 10},                                   // atlas dimensions
-        bAnimationAtlas,                      // actual atlas
-        NPC                                      // entity type
-    );
-
-    mGameState.beet->setColliderDimensions({
-        mGameState.beet->getScale().x / 2.0f,
-        mGameState.beet->getScale().y / 2.0f
-    });
-
-    mGameState.beet->setSpeed(0.0f);
+    // std::map<Direction, std::vector<int>> pAnimationAtlas = {
+    //     { RIGHT, { 10, 11, 12, 13, 14 } },
+    //     { LEFT,  { 23, 28, 28, 28, 28} },
+    // };
 
 
-    std::map<Direction, std::vector<int>> pAnimationAtlas = {
-        { RIGHT, { 10, 11, 12, 13, 14 } },
-        { LEFT,  { 23, 28, 28, 28, 28} },
-    };
+    // mGameState.pumpkin = new Entity(
+    //     { mOrigin.x - 500.0f, mOrigin.y - 200.0f }, // position
+    //     { 50.0f, 50.0f },             // scale
+    //     "assets/game/pumpkin.png",                     // texture file address
+    //     SINGLE,                                      // single image or atlas?
+    //     { 5, 10},                                   // atlas dimensions
+    //     pAnimationAtlas,                      // actual atlas
+    //     NPC                                      // entity type
+    // );
 
+    // mGameState.pumpkin->setColliderDimensions({
+    //     mGameState.pumpkin->getScale().x / 2.0f,
+    //     mGameState.pumpkin->getScale().y / 2.0f
+    // });
 
-    mGameState.pumpkin = new Entity(
-        { mOrigin.x - 500.0f, mOrigin.y - 200.0f }, // position
-        { 50.0f, 50.0f },             // scale
-        "assets/game/pumpkin.png",                     // texture file address
-        SINGLE,                                      // single image or atlas?
-        { 5, 10},                                   // atlas dimensions
-        pAnimationAtlas,                      // actual atlas
-        NPC                                      // entity type
-    );
-
-    mGameState.pumpkin->setColliderDimensions({
-        mGameState.pumpkin->getScale().x / 2.0f,
-        mGameState.pumpkin->getScale().y / 2.0f
-    });
-
-    mGameState.pumpkin->setSpeed(0.0f);
+    // mGameState.pumpkin->setSpeed(0.0f);
 
     //cards
+   /* ----------- CARDS + FRUIT STOCK ----------- */
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
         "assets/game/card2.png",
         "assets/game/card3.png"
     };
+    const char *fruitPaths[CARD_COUNT] = {
+        "assets/game/mushroom.png",
+        "assets/game/beet.png",
+        "assets/game/pumpkin.png"
+    };
+    const int costs[CARD_COUNT] = { 25, 50, 75 };
+
+    std::map<Direction, std::vector<int>> fruitAtlas = {
+        { RIGHT, { 10, 11, 12, 13, 14 } },
+        { LEFT,  { 23, 28, 28, 28, 28 } },
+    };
 
     const float cardW = 60.0f, cardH = 60.0f, gap = 10.0f;
     const float startX = 20.0f, cardY = 2.0f;
 
-    for (int i = 0; i < CARD_COUNT; i++)
+    for (int c = 0; c < CARD_COUNT; c++)
     {
-        mCards[i].texture = LoadTexture(cardPaths[i]);
-        mCards[i].rect    = { startX + i * (cardW + gap), cardY, cardW, cardH };
+        mCards[c].texture = LoadTexture(cardPaths[c]);
+        mCards[c].rect    = { startX + c * (cardW + gap), cardY, cardW, cardH };
+        mCards[c].cost    = costs[c];
+
+        for (int p = 0; p < POOL_SIZE; p++)
+        {
+            Entity *f = new Entity(
+                { 0.0f, 0.0f }, { 60.0f, 60.0f },
+                fruitPaths[c], SINGLE, { 5, 10 }, fruitAtlas, NPC
+            );
+            f->setSpeed(0);
+            f->deactivate();           // sits in stock until planted
+            mCards[c].fruits[p] = f;
+        }
     }
-    
+
+    for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
+    mDraggedCard = -1;
+    // mYarn        = 50000;
+    mYarnTimer   = 0.0f;
 
     
 }
@@ -173,13 +201,13 @@ void LevelA::update(float deltaTime)
 {
     UpdateMusicStream(mGameState.bgm);
 
-    mGameState.xochitl->update(
-        deltaTime,      // delta time / fixed timestep
-        nullptr,        // player
-        mGameState.map, // map
-        nullptr,        // collidable entities
-        0               // col. entity count
-    );
+    // mGameState.xochitl->update(
+    //     deltaTime,      // delta time / fixed timestep
+    //     nullptr,        // player
+    //     mGameState.map, // map
+    //     nullptr,        // collidable entities
+    //     0               // col. entity count
+    // );
 
     // mGameState.beet->update(
     //     deltaTime,      // delta time / fixed timestep
@@ -189,32 +217,112 @@ void LevelA::update(float deltaTime)
     //     0               // col. entity count
     // );
 
-    if (mGameState.xochitl->getPosition().y > END_GAME_THRESHOLD) mGameState.nextSceneID = LEVEL_B;
+    mYarnTimer += deltaTime;
+    if (mYarnTimer >= 1.0f)
+    {
+        mYarnTimer -= 1.0f;
+        mYarn += 1;
+    }
+
+    // if (mGameState.xochitl->getPosition().y > END_GAME_THRESHOLD) mGameState.nextSceneID = LEVEL_B;
 }
+
+// void LevelA::render()
+// {
+//     ClearBackground(ColorFromHex(mBGColourHexCode));
+
+    
+//     mGameState.map->render();
+
+//     int col, row;
+//     if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
+//         mGameState.map->isPlantable(col, row))
+//     {
+//         float     tile   = mGameState.map->getTileSize();
+//         Vector2   centre = mGameState.map->cellToPixel(col, row);
+//         Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
+//                             tile, tile };
+
+//         DrawRectangleLinesEx(cell, 3.0f, YELLOW);
+//     }
+
+//     //  Cards 
+//     for (int i = 0; i < CARD_COUNT; i++)
+//     {
+//         Color tint = (i == mDraggedCard) ? GRAY : WHITE; // dim the one being dragged
+//         Texture2D &t = mCards[i].texture;
+
+//         DrawTexturePro(
+//             t,
+//             { 0.0f, 0.0f, (float) t.width, (float) t.height },
+//             mCards[i].rect,
+//             { 0.0f, 0.0f }, 0.0f, tint
+//         );
+//     }
+
+//     if (mDraggedCard != -1)
+//     {
+//         Vector2 mouse = GetMousePosition();
+//         int col, row;
+//         bool valid = mGameState.map->pixelToCell(mouse, &col, &row) &&
+//                     mGameState.map->isPlantable(col, row);
+
+//         // Snap to the cell centre when valid, otherwise follow the mouse
+//         Vector2 pos = valid ? mGameState.map->cellToPixel(col, row) : mouse;
+//         Color  tint = valid ? Color{ 255, 255, 255, 170 }
+//                             : Color{ 255, 120, 120, 170 };
+
+//         Texture2D &t = mCards[mDraggedCard].texture;
+//         float w = mCards[mDraggedCard].rect.width;
+//         float h = mCards[mDraggedCard].rect.height;
+
+//         DrawTexturePro(
+//             t,
+//             { 0.0f, 0.0f, (float) t.width, (float) t.height },
+//             { pos.x - w / 2.0f, pos.y - h / 2.0f, w, h },
+//             { 0.0f, 0.0f }, 0.0f, tint
+//         );
+//     }
+
+
+//     // mGameState.xochitl->render();
+//     // mGameState.beet->render();
+//     // mGameState.mushroom->render();
+//     // mGameState.pumpkin->render();
+//     // mGameState.tree->render();
+// }
 
 void LevelA::render()
 {
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
-    
     mGameState.map->render();
 
+    // ----- Hover highlight (only where a fruit could actually go) -----
     int col, row;
     if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
-        mGameState.map->isPlantable(col, row))
+        canPlantAt(col, row))
     {
         float     tile   = mGameState.map->getTileSize();
         Vector2   centre = mGameState.map->cellToPixel(col, row);
         Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
-                            tile, tile };
-
+                             tile, tile };
         DrawRectangleLinesEx(cell, 3.0f, YELLOW);
     }
 
-    //  Cards 
+    // fruits
+    for (int c = 0; c < CARD_COUNT; c++)
+        for (Entity *f : mCards[c].fruits)
+            f->render();
+
+    // mGameState.xochitl->render();
+
+    //cards
     for (int i = 0; i < CARD_COUNT; i++)
     {
-        Color tint = (i == mDraggedCard) ? GRAY : WHITE; // dim the one being dragged
+        Color tint = (i == mDraggedCard)    ? GRAY
+                   : (mYarn < mCards[i].cost) ? DARKGRAY
+                                              : WHITE;
         Texture2D &t = mCards[i].texture;
 
         DrawTexturePro(
@@ -225,38 +333,32 @@ void LevelA::render()
         );
     }
 
+    DrawText(TextFormat("Yarn: %d", mYarn), 260, 15, 30, WHITE);
+
+    // drag card
     if (mDraggedCard != -1)
     {
         Vector2 mouse = GetMousePosition();
-        int col, row;
-        bool valid = mGameState.map->pixelToCell(mouse, &col, &row) &&
-                    mGameState.map->isPlantable(col, row);
+        int gc, gr;
+        bool valid = mGameState.map->pixelToCell(mouse, &gc, &gr) &&
+                     canPlantAt(gc, gr);
 
-        // Snap to the cell centre when valid, otherwise follow the mouse
-        Vector2 pos = valid ? mGameState.map->cellToPixel(col, row) : mouse;
-        Color  tint = valid ? Color{ 255, 255, 255, 170 }
-                            : Color{ 255, 120, 120, 170 };
+        Vector2 pos  = valid ? mGameState.map->cellToPixel(gc, gr) : mouse;
+        Color   tint = valid ? Color{ 255, 255, 255, 170 }
+                             : Color{ 255, 120, 120, 170 };
 
-        Texture2D &t = mCards[mDraggedCard].texture;
-        float w = mCards[mDraggedCard].rect.width;
-        float h = mCards[mDraggedCard].rect.height;
+        Card &card = mCards[mDraggedCard];
 
+        
         DrawTexturePro(
-            t,
-            { 0.0f, 0.0f, (float) t.width, (float) t.height },
-            { pos.x - w / 2.0f, pos.y - h / 2.0f, w, h },
+            card.texture,
+            { 0.0f, 0.0f, (float) card.texture.width, (float) card.texture.height },
+            { pos.x - card.rect.width / 2.0f, pos.y - card.rect.height / 2.0f,
+              card.rect.width, card.rect.height },
             { 0.0f, 0.0f }, 0.0f, tint
         );
     }
-
-
-    mGameState.xochitl->render();
-    mGameState.beet->render();
-    mGameState.mushroom->render();
-    mGameState.pumpkin->render();
-    // mGameState.tree->render();
 }
-
 void LevelA::handleInput()
 {
     Vector2 mouse = GetMousePosition();
@@ -268,10 +370,8 @@ void LevelA::handleInput()
         {
             for (int i = 0; i < CARD_COUNT; i++)
             {
-                const Rectangle &r = mCards[i].rect;
-
-                if (mouse.x >= r.x && mouse.x <= r.x + r.width &&
-                    mouse.y >= r.y && mouse.y <= r.y + r.height)
+                if (CheckCollisionPointRec(mouse, mCards[i].rect) &&
+                    mYarn >= mCards[i].cost)
                 {
                     mDraggedCard = i;
                     break;
@@ -281,45 +381,80 @@ void LevelA::handleInput()
         return;
     }
 
-    // Cancel
+    // drag
     if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) || IsKeyPressed(KEY_ESCAPE))
     {
         mDraggedCard = -1;
         return;
     }
 
-    // Drop
     if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
     {
         int col, row;
         if (mGameState.map->pixelToCell(mouse, &col, &row) &&
-            mGameState.map->isPlantable(col, row))
+            canPlantAt(col, row) &&
+            mYarn >= mCards[mDraggedCard].cost)
         {
-            // plant fruit mDraggedCard at (col, row)
+            // Only spend yarn if planting actually succeeded
+            if (plantFruit(mDraggedCard, col, row) != nullptr)
+                mYarn -= mCards[mDraggedCard].cost;
         }
 
         mDraggedCard = -1;
     }
 }
 
+bool LevelA::canPlantAt(int col, int row) const
+{
+    return mGameState.map->isPlantable(col, row) &&
+           mGrid[row * LEVEL_WIDTH + col] == nullptr;
+}
+
+// Returns the planted fruit, or nullptr if this card's stock is used up.
+Entity *LevelA::plantFruit(int card, int col, int row)
+{
+    for (Entity *f : mCards[card].fruits)
+    {
+        if (f->isActive()) continue;
+
+        f->setPosition(mGameState.map->cellToPixel(col, row));
+        f->activate();
+        mGrid[row * LEVEL_WIDTH + col] = f;
+        return f;
+    }
+    return nullptr;
+}
 void LevelA::shutdown()
 {
-    delete mGameState.xochitl;
-    mGameState.xochitl = nullptr;
-    delete mGameState.map;
-    mGameState.map = nullptr;
-    delete mGameState.beet;
-    mGameState.beet = nullptr;
-    delete mGameState.mushroom;
-    mGameState.mushroom = nullptr;
-    delete mGameState.pumpkin;
-    mGameState.pumpkin= nullptr;
-    for (int i = 0; i < CARD_COUNT; i++)
+    // delete mGameState.xochitl;
+    // mGameState.xochitl = nullptr;
+    // delete mGameState.map;
+    // mGameState.map = nullptr;
+    // delete mGameState.beet;
+    // mGameState.beet = nullptr;
+    // delete mGameState.mushroom;
+    // mGameState.mushroom = nullptr;
+    // delete mGameState.pumpkin;
+    // mGameState.pumpkin= nullptr;
+    // for (int i = 0; i < CARD_COUNT; i++)
+    // {
+    //     UnloadTexture(mCards[i].texture);
+    //     mCards[i].texture = {};
+    // }
+
+    for (int c = 0; c < CARD_COUNT; c++)
     {
-        UnloadTexture(mCards[i].texture);
-        mCards[i].texture = {};
+        UnloadTexture(mCards[c].texture);
+        mCards[c].texture = {};
+
+        for (int p = 0; p < POOL_SIZE; p++)
+        {
+            delete mCards[c].fruits[p];
+            mCards[c].fruits[p] = nullptr;
+        }
     }
 
+    for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     UnloadMusicStream(mGameState.bgm);
     mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);

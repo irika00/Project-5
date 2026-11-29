@@ -114,6 +114,8 @@ bool Map::isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap)
     return true;
 }
 
+
+//Returns false if outside the map.
 bool Map::pixelToCell(Vector2 pixel, int *col, int *row) const
 {
     if (pixel.x < mLeftBoundary || pixel.x >= mRightBoundary ||

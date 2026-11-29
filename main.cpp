@@ -58,7 +58,7 @@ void initialise()
 
 void processInput()
 {
-    gCurrentScene->getState().xochitl->resetMovement();
+    // gCurrentScene->getState().xochitl->resetMovement();
 
     gCurrentScene->handleInput();
     // if      (IsKeyDown(KEY_A)) gCurrentScene->getState().xochitl->moveLeft();
@@ -71,8 +71,8 @@ void processInput()
     //     PlaySound(gCurrentScene->getState().jumpSound);
     // }
 
-    if (GetLength(gCurrentScene->getState().xochitl->getMovement()) > 1.0f) 
-        gCurrentScene->getState().xochitl->normaliseMovement();
+    // if (GetLength(gCurrentScene->getState().xochitl->getMovement()) > 1.0f) 
+    //     gCurrentScene->getState().xochitl->normaliseMovement();
 
     if (IsKeyPressed(KEY_Q) || WindowShouldClose()) gAppStatus = TERMINATED;
 }
@@ -98,7 +98,7 @@ void update()
         // Vector2 cameraTarget = { gCurrentScene->getState().xochitl->getPosition().x, ORIGIN.y };
         // panCamera(&gCamera, &cameraTarget);
 
-        gLightPosition = gCurrentScene->getState().xochitl->getPosition();
+        // gLightPosition = gCurrentScene->getState().xochitl->getPosition();
 
         deltaTime -= FIXED_TIMESTEP;
     }
