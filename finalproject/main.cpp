@@ -1,8 +1,8 @@
 #include "CS3113/ShaderProgram.h"
 
 // Global Constants
-constexpr int SCREEN_WIDTH  = 1000,
-              SCREEN_HEIGHT = 600,
+constexpr int SCREEN_WIDTH  = 1300,
+              SCREEN_HEIGHT = 800,
               FPS           = 120;
 
 constexpr Vector2 ORIGIN = { SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2 };
@@ -14,10 +14,10 @@ AppStatus gAppStatus   = RUNNING;
 float gPreviousTicks   = 0.0f,
       gTimeAccumulator = 0.0f;
 
-Scene                     *gCurrentScene = nullptr;
+Scene                     *gCurrentScene =  nullptr;
 std::map<SceneID, Scene *> gLevels       = {};
 
-Camera2D gCamera = { 0 };
+// Camera2D gCamera = { 0 };
 ShaderProgram gShader;
 Vector2 gLightPosition = { 0.0f, 0.0f };
 
@@ -34,7 +34,7 @@ void switchToScene(Scene *scene)
     if (gCurrentScene) gCurrentScene->shutdown();
     gCurrentScene = scene;
     gCurrentScene->initialise();
-    gCamera.target = gCurrentScene->getState().xochitl->getPosition();
+    // gCamera.target = gCurrentScene->getState().xochitl->getPosition();
 }
 
 void initialise()
@@ -49,9 +49,9 @@ void initialise()
 
     switchToScene(gLevels[LEVEL_A]);
 
-    gCamera.offset   = ORIGIN;
-    gCamera.rotation = 0.0f;
-    gCamera.zoom     = 1.0f;
+    // gCamera.offset   = ORIGIN;
+    // gCamera.rotation = 0.0f;
+    // gCamera.zoom     = 1.0f;
 
     SetTargetFPS(FPS);
 }
@@ -94,8 +94,8 @@ void update()
     {
         gCurrentScene->update(FIXED_TIMESTEP);
 
-        Vector2 cameraTarget = { gCurrentScene->getState().xochitl->getPosition().x, ORIGIN.y };
-        panCamera(&gCamera, &cameraTarget);
+        // Vector2 cameraTarget = { gCurrentScene->getState().xochitl->getPosition().x, ORIGIN.y };
+        // panCamera(&gCamera, &cameraTarget);
 
         gLightPosition = gCurrentScene->getState().xochitl->getPosition();
 
@@ -106,7 +106,7 @@ void update()
 void render()
 {
     BeginDrawing();
-    BeginMode2D(gCamera);
+    // BeginMode2D(gCamera);
     gShader.begin();
 
     gShader.setVector2("lightPosition", gLightPosition);

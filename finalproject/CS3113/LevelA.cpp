@@ -19,18 +19,18 @@ void LevelA::initialise()
     mGameState.map = new Map(
         LEVEL_WIDTH, LEVEL_HEIGHT,   // map grid cols & rows
         (unsigned int *) mLevelData, // grid data
-        "assets/game/tileset.png",   // texture filepath
+        "assets/game/tilemap_packed.png",   // texture filepath
         TILE_DIMENSION,              // tile size
-        4, 1,                        // texture cols & rows
+        12, 11,                        // texture cols & rows
         mOrigin                      // in-game origin
     );
 
     /* ----------- PROTAGONIST ----------- */
     std::map<Direction, std::vector<int>> xochitlAnimationAtlas = {
-        { DOWN,  {  0,  1,  2,  3,  4,  5,  6,  7 }},
+        { DOWN,  {  1,  2,  3,  3,  3,  3,  3,  3 }},
         { LEFT,  {  8,  9, 10, 11, 12, 13, 14, 15 }},
-        { UP,    { 24, 25, 26, 27, 28, 29, 30, 31 }},
-        { RIGHT, { 40, 41, 42, 43, 44, 45, 46, 47 }},
+        { UP,    {1,  2,  3,  3,  3,  3,  3,  3 }},
+        { RIGHT, { 71, 41, 42, 43, 44, 45, 46, 47 }},
     };
 
     float sizeRatio = 48.0f / 64.0f;
@@ -38,7 +38,7 @@ void LevelA::initialise()
     mGameState.xochitl = new Entity(
         { mOrigin.x - 300.0f, mOrigin.y - 200.0f }, // position
         { 250.0f * sizeRatio, 250.0f },              // scale
-        "assets/game/walk.png",                      // texture file address
+        "assets/game/cat1.png",                      // texture file address
         ATLAS,                                       // single image or atlas?
         { 6, 8 },                                    // atlas dimensions
         xochitlAnimationAtlas,                       // actual atlas
@@ -72,7 +72,7 @@ void LevelA::render()
 {
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
-    mGameState.xochitl->render();
+    // mGameState.xochitl->render();
     mGameState.map->render();
 }
 
