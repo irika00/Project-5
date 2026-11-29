@@ -148,6 +148,22 @@ void LevelA::initialise()
     });
 
     mGameState.pumpkin->setSpeed(0.0f);
+
+    //cards
+    const char *cardPaths[CARD_COUNT] = {
+        "assets/game/card1.png",
+        "assets/game/card2.png",
+        "assets/game/card3.png"
+    };
+
+    const float cardW = 60.0f, cardH = 60.0f, gap = 10.0f;
+    const float startX = 20.0f, cardY = 2.0f;
+
+    for (int i = 0; i < CARD_COUNT; i++)
+    {
+        mCards[i].texture = LoadTexture(cardPaths[i]);
+        mCards[i].rect    = { startX + i * (cardW + gap), cardY, cardW, cardH };
+    }
     
 
     
@@ -195,12 +211,92 @@ void LevelA::render()
         DrawRectangleLinesEx(cell, 3.0f, YELLOW);
     }
 
+    //  Cards 
+    for (int i = 0; i < CARD_COUNT; i++)
+    {
+        Color tint = (i == mDraggedCard) ? GRAY : WHITE; // dim the one being dragged
+        Texture2D &t = mCards[i].texture;
+
+        DrawTexturePro(
+            t,
+            { 0.0f, 0.0f, (float) t.width, (float) t.height },
+            mCards[i].rect,
+            { 0.0f, 0.0f }, 0.0f, tint
+        );
+    }
+
+    if (mDraggedCard != -1)
+    {
+        Vector2 mouse = GetMousePosition();
+        int col, row;
+        bool valid = mGameState.map->pixelToCell(mouse, &col, &row) &&
+                    mGameState.map->isPlantable(col, row);
+
+        // Snap to the cell centre when valid, otherwise follow the mouse
+        Vector2 pos = valid ? mGameState.map->cellToPixel(col, row) : mouse;
+        Color  tint = valid ? Color{ 255, 255, 255, 170 }
+                            : Color{ 255, 120, 120, 170 };
+
+        Texture2D &t = mCards[mDraggedCard].texture;
+        float w = mCards[mDraggedCard].rect.width;
+        float h = mCards[mDraggedCard].rect.height;
+
+        DrawTexturePro(
+            t,
+            { 0.0f, 0.0f, (float) t.width, (float) t.height },
+            { pos.x - w / 2.0f, pos.y - h / 2.0f, w, h },
+            { 0.0f, 0.0f }, 0.0f, tint
+        );
+    }
+
 
     mGameState.xochitl->render();
     mGameState.beet->render();
     mGameState.mushroom->render();
     mGameState.pumpkin->render();
     // mGameState.tree->render();
+}
+
+void LevelA::handleInput()
+{
+    Vector2 mouse = GetMousePosition();
+
+    // idle
+    if (mDraggedCard == -1)
+    {
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        {
+            for (int i = 0; i < CARD_COUNT; i++)
+            {
+                if (CheckCollisionPointRec(mouse, mCards[i].rect))
+                {
+                    mDraggedCard = i;
+                    break;
+                }
+            }
+        }
+        return;
+    }
+
+    // Cancel
+    if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) || IsKeyPressed(KEY_ESCAPE))
+    {
+        mDraggedCard = -1;
+        return;
+    }
+
+    // Drop
+    if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+    {
+        int col, row;
+        if (mGameState.map->pixelToCell(mouse, &col, &row) &&
+            mGameState.map->isPlantable(col, row))
+        {
+            // plant fruit mDraggedCard at (col, row)
+        }
+
+        mDraggedCard = -1;
+    }
 }
 
 void LevelA::shutdown()
@@ -215,6 +311,11 @@ void LevelA::shutdown()
     mGameState.mushroom = nullptr;
     delete mGameState.pumpkin;
     mGameState.pumpkin= nullptr;
+    for (int i = 0; i < CARD_COUNT; i++)
+    {
+        UnloadTexture(mCards[i].texture);
+        mCards[i].texture = {};
+    }
 
     UnloadMusicStream(mGameState.bgm);
     mGameState.bgm = {};

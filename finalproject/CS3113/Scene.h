@@ -46,6 +46,7 @@ public:
     virtual void update(float deltaTime) = 0;
     virtual void render() = 0;
     virtual void shutdown() = 0;
+    virtual void handleInput() {}
 
     GameState   getState()           const { return mGameState;       }
     Vector2     getOrigin()          const { return mOrigin;          }

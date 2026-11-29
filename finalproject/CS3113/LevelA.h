@@ -35,6 +35,16 @@ private:
 
     };
 
+    struct Card
+    {
+        Texture2D texture;
+        Rectangle rect;   
+    };
+
+    static constexpr int CARD_COUNT = 3;
+    Card mCards[CARD_COUNT] = {};
+    int  mDraggedCard = -1;   // -1 = not dragging
+
 public:
     static constexpr float TILE_DIMENSION          = 75.0f,
                            ACCELERATION_OF_GRAVITY = 981.0f,
@@ -48,6 +58,7 @@ public:
     void update(float deltaTime) override;
     void render() override;
     void shutdown() override;
+    void handleInput() override;
 };
 
 #endif // LEVELA_H
