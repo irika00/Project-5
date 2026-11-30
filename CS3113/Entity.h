@@ -6,8 +6,8 @@
 enum Direction    { LEFT, UP, RIGHT, DOWN               }; // For walking
 enum EntityStatus { ACTIVE, INACTIVE                    };
 enum EntityType   { PLAYER, BLOCK, PLATFORM, NPC, EMPTY };
-enum AIType       { WANDERER, FOLLOWER                  };
-enum AIState      { WALKING, IDLE, FOLLOWING            };
+enum AIType       { WANDERER, FOLLOWER, CAT, FRUIT };
+enum AIState      { WALKING, IDLE, FOLLOWING, EATING };
 
 class Entity
 {
@@ -35,7 +35,7 @@ private:
     bool  mIsJumping    = false;
     float mJumpingPower = 0.0f;
 
-    int   mSpeed;
+    int   mSpeed = DEFAULT_SPEED;;
     float mAngle;
 
     bool mIsCollidingTop    = false;
@@ -49,8 +49,8 @@ private:
     EntityStatus mEntityStatus = ACTIVE;
     EntityType   mEntityType;
 
-    AIType  mAIType;
-    AIState mAIState;
+    AIType  mAIType = WANDERER;;
+    AIState mAIState  = IDLE;;
 
     bool isColliding(Entity *other) const;
 
@@ -72,6 +72,10 @@ private:
     void AIActivate(Entity *target);
     void AIWander();
     void AIFollow(Entity *target);
+
+    float mAITime = 0.0f;
+    void AICat();
+    void AIFruit();
 
 public:
     static constexpr int   DEFAULT_SIZE          = 250;

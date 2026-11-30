@@ -282,6 +282,13 @@ void Entity::AIActivate(Entity *target)
         AIFollow(target);
         break;
 
+    case CAT:
+        AICat();
+        break;
+
+    case FRUIT:
+        AIFruit();
+        break;
     default:
         break;
     }
@@ -297,6 +304,7 @@ void Entity::update(
 {
     if (mEntityStatus == INACTIVE) return;
 
+    mAITime += deltaTime;
     if (mEntityType == NPC) AIActivate(player);
 
     resetColliderFlags();
@@ -322,8 +330,11 @@ void Entity::update(
     checkCollisionX(map);
 
     if (mTextureType == ATLAS && GetLength(mMovement) != 0 &&
-        mIsCollidingBottom)
+        (mIsCollidingBottom || mAIType == CAT))
         animate(deltaTime);
+
+    mAITime += deltaTime;
+    if (mEntityType == NPC) AIActivate(player);
 }
 
 void Entity::render()
@@ -385,4 +396,20 @@ void Entity::displayCollider()
         colliderBox.height, // Height
         GREEN               // Color
     );
+}
+
+void Entity::AICat()
+{
+    if      (mAIState == WALKING) moveLeft();
+    else if (mAIState == EATING)  resetMovement();
+}
+
+void Entity::AIFruit()
+{
+    // Gentle sway when idle, fast shake when a cat is at it
+    bool  eating = (mAIState == EATING);
+    float speed  = eating ? 20.0f : 2.0f;
+    float amount = eating ?  8.0f : 3.0f;
+
+    mAngle = sinf(mAITime * speed) * amount;
 }

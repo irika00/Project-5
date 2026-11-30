@@ -3,11 +3,25 @@
 
 #include "Entity.h"
 
+constexpr int POOL_SIZE = 12;
+// constexpr int CARD_COUNT = 6;
+
+struct Card
+{
+    Texture2D texture;
+    Rectangle rect;                // where the card sits on screen
+    int       cost;
+    Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
+};
+
 struct GameState
 {
 
     //cat for now
+
     Entity *xochitl;
+
+    Entity *cat;
 
     //ignore
     Entity *tree;
@@ -27,6 +41,8 @@ struct GameState
     Sound jumpSound;
 
     SceneID nextSceneID;
+    // Card    cards[CARD_COUNT] = {}; 
+
 };
 
 class Scene
@@ -36,6 +52,7 @@ protected:
     GameState   mGameState;
     Vector2     mOrigin;
     const char *mBGColourHexCode = "#000000";
+
 
 public:
     Scene();

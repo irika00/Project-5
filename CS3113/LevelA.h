@@ -35,25 +35,16 @@ private:
 
     };
 
+    static constexpr int CARD_COUNT = 3;
+    // static constexpr int POOL_SIZE  = 12;   // max fruits on the lawn per card
+
     // struct Card
     // {
     //     Texture2D texture;
-    //     Rectangle rect;   
+    //     Rectangle rect;                // where the card sits on screen
+    //     int       cost;
+    //     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
     // };
-
-    // static constexpr int CARD_COUNT = 3;
-    // Card mCards[CARD_COUNT] = {};
-    // int  mDraggedCard = -1;   // -1 = not dragging
-    static constexpr int CARD_COUNT = 3;
-    static constexpr int POOL_SIZE  = 12;   // max fruits on the lawn per card
-
-    struct Card
-    {
-        Texture2D texture;
-        Rectangle rect;                // where the card sits on screen
-        int       cost;
-        Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
-    };
 
     Card mCards[CARD_COUNT] = {};
     int  mDraggedCard = -1;            // -1 = not dragging
@@ -65,6 +56,14 @@ private:
 
     bool    canPlantAt(int col, int row) const;
     Entity *plantFruit(int card, int col, int row);
+
+    static constexpr int   FIRST_LANE_ROW   = 3;      // first grass row
+    static constexpr float CAT_FRONT_OFFSET = 30.0f;  // cat centre -> nose, pixels
+
+    // Entity *mCat = nullptr;
+
+    void spawnCat();
+    void updateCat();
 
 
 public:
