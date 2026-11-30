@@ -138,6 +138,7 @@ int main(void)
     {
         processInput();
         update();
+        if (gCurrentScene->getState().gameOver) gAppStatus = TERMINATED;
 
         if (gCurrentScene->getState().nextSceneID != NO_SCENE)
         {

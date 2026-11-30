@@ -7,6 +7,7 @@ LevelA::~LevelA() { shutdown(); }
 
 void LevelA::initialise()
 {
+    mGameState.gameOver = false;
     mGameState.nextSceneID = NO_SCENE;
 
     mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
@@ -204,23 +205,63 @@ void LevelA::initialise()
 
 
     /* ----------- CAT ----------- */
+    // std::map<Direction, std::vector<int>> catAtlas = {
+    //     { LEFT,  { 57, 58, 59, 60, 61, 62 } },
+    //     { RIGHT, { 71, 72, 73, 74, 75, 76 } },
+    // };
+
+    // mGameState.cat = new Entity(
+    //     { 0.0f, 0.0f }, { 200.0f, 200.0f },
+    //     "assets/game/cat1.png", ATLAS, { 72, 14 }, catAtlas, NPC
+    // );
+    // mGameState.cat->setAIType(CAT);
+    // mGameState.cat->setSpeed(40);        
+    // mGameState.cat->setFrameSpeed(8);
+    // mGameState.cat->setHunger(4);   // bites needed before it leaves
+
+    // spawnCat();
+
+    
+    const char *catPaths[CAT_TYPES] = {
+        "assets/game/cat1.png", "assets/game/cat2.png", "assets/game/cat3.png"
+    };
+    const int hunger[CAT_TYPES] = { 3, 5, 8 };
+    const int speed[CAT_TYPES]  = { 50, 40, 30 };
+    const int reward[CAT_TYPES] = { 30, 50, 80 };
+
     std::map<Direction, std::vector<int>> catAtlas = {
         { LEFT,  { 57, 58, 59, 60, 61, 62 } },
         { RIGHT, { 71, 72, 73, 74, 75, 76 } },
     };
 
-    mGameState.cat = new Entity(
-        { 0.0f, 0.0f }, { 200.0f, 200.0f },
-        "assets/game/cat1.png", ATLAS, { 72, 14 }, catAtlas, NPC
-    );
-    mGameState.cat->setAIType(CAT);
-    mGameState.cat->setSpeed(40);        
-    mGameState.cat->setFrameSpeed(8);
-    mGameState.cat->setHunger(4);   // bites needed before it leaves
+    for (int t = 0; t < CAT_TYPES; t++)
+    {
+        for (int i = 0; i < CATS_PER_TYPE; i++)
+        {
+            Entity *cat = new Entity(
+                { 0.0f, 0.0f }, { 200.0f, 200.0f },
+                catPaths[t], ATLAS, { 72, 14 }, catAtlas, NPC
+            );
+            cat->setAIType(CAT);
+            cat->setSpeed(speed[t]);
+            cat->setFrameSpeed(8);
+            cat->setHunger(hunger[t]);
+            cat->setReward(reward[t]);
+            cat->deactivate();
+            mGameState.cats[t][i] = cat;
+        }
+    }
 
-    spawnCat();
-
-
+    
+    mWaves[0] = {  3.0f, 1 };
+    mWaves[1] = {  20.0f, 1 };
+    mWaves[2] = { 40.0f, 1 };
+    mWaves[3] = { 60.0f, 2 };
+    mWaves[4] = { 70.0f, 2 };
+    mWaves[5] = { 80.0f, 3 };
+    mWaveCount = 6;
+    mNextWave  = 0;
+    mLevelTime = 0.0f;
     
 }
 
@@ -277,31 +318,77 @@ void LevelA::update(float deltaTime)
     //     }
     // }
 
-    Entity *cat = mGameState.cat;
+    // Entity *cat = mGameState.cat;
 
-    if (cat->isActive())
+    // if (cat->isActive())
+    // {
+    //     AIState before = cat->getAIState();
+    //     cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
+
+    //     if (before == EATING && cat->getAIState() == LEAVING)
+    //         mYarn += CAT_REWARD;
+
+    //     float   x     = cat->getPosition().x;
+    //     AIState state = cat->getAIState();
+
+    //     if (state == LEAVING && x > mGameState.map->getRightBoundary() + 120.0f)
+    //     {
+    //         cat->deactivate();    // full cat walked off right
+    //         mYarn += CAT_REWARD;
+    //     }
+    //     else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
+    //     {
+    //         cat->deactivate();                         // walked off left
+    //     }
+    //     else if (state == WALKING)
+    //     {
+    //         // Is there a fruit under the cat's nose?
+    //         Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
+    //         int col, row;
+
+    //         if (mGameState.map->pixelToCell(nose, &col, &row))
+    //         {
+    //             Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
+    //             if (fruit != nullptr && fruit->isActive())
+    //                 cat->startEating(fruit);
+    //         }
+    //     }
+    // }
+
+    // wave
+    mLevelTime += deltaTime;
+    while (mNextWave < mWaveCount && mLevelTime >= mWaves[mNextWave].time)
     {
+        spawnCats(mWaves[mNextWave].count);
+        mNextWave++;
+    }
+
+    // cats
+    for (int t = 0; t < CAT_TYPES; t++)
+    for (Entity *cat : mGameState.cats[t])
+    {
+        if (!cat->isActive()) continue;
+
         AIState before = cat->getAIState();
         cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
 
+        // Just got full: pay out immediately
         if (before == EATING && cat->getAIState() == LEAVING)
-            mYarn += CAT_REWARD;
+            mYarn += cat->getReward();
 
         float   x     = cat->getPosition().x;
         AIState state = cat->getAIState();
 
         if (state == LEAVING && x > mGameState.map->getRightBoundary() + 120.0f)
         {
-            cat->deactivate();    // full cat walked off right
-            mYarn += CAT_REWARD;
+            cat->deactivate();                  // full cat walked off right
         }
         else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
         {
-            cat->deactivate();                         // walked off left
+            cat->deactivate();                  // hungry cat walked off left
         }
         else if (state == WALKING)
         {
-            // Is there a fruit under the cat's nose?
             Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
             int col, row;
 
@@ -311,6 +398,12 @@ void LevelA::update(float deltaTime)
                 if (fruit != nullptr && fruit->isActive())
                     cat->startEating(fruit);
             }
+        }
+
+        else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
+        {
+            cat->deactivate();
+            mGameState.gameOver = true;      // a cat made it to the end
         }
     }
 
@@ -413,7 +506,10 @@ void LevelA::render()
             f->render();
 
     // mGameState.xochitl->render();
-    mGameState.cat->render();
+    // mGameState.cat->render();
+    for (int t = 0; t < CAT_TYPES; t++)
+        for (Entity *cat : mGameState.cats[t])
+            cat->render();
 
     //cards
     for (int i = 0; i < CARD_COUNT; i++)
@@ -460,7 +556,7 @@ void LevelA::render()
 void LevelA::handleInput()
 {
     Vector2 mouse = GetMousePosition();
-    if (IsKeyPressed(KEY_SPACE)) spawnCat();
+    if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 
     // idle
     if (mDraggedCard == -1)
@@ -528,22 +624,53 @@ Entity *LevelA::plantFruit(int card, int col, int row)
 }
 
 
-void LevelA::spawnCat()
-{
-    int     row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
-    Vector2 pos = mGameState.map->cellToPixel(LEVEL_WIDTH - 1, row);
-    pos.x = mGameState.map->getRightBoundary() - 40.0f;   // right edge
+// void LevelA::spawnCat()
+// {
+//     int     row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
+//     Vector2 pos = mGameState.map->cellToPixel(LEVEL_WIDTH - 1, row);
+//     pos.x = mGameState.map->getRightBoundary() - 40.0f;   // right edge
 
-    mGameState.cat->setPosition(pos);
-    mGameState.cat->setAIState(WALKING);
-    mGameState.cat->resetEating();
-    mGameState.cat->activate();
+//     mGameState.cat->setPosition(pos);
+//     mGameState.cat->setAIState(WALKING);
+//     mGameState.cat->resetEating();
+//     mGameState.cat->activate();
+// }
+
+void LevelA::spawnCats(int count)
+{
+    bool rowUsed[LEVEL_HEIGHT] = {};
+
+    for (int n = 0; n < count; n++)
+    {
+        // Pick a lane not already used in this wave (give up after 20 tries)
+        int row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
+        for (int tries = 0; rowUsed[row] && tries < 20; tries++)
+            row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
+        rowUsed[row] = true;
+
+        int type = GetRandomValue(0, CAT_TYPES - 1);
+
+        for (Entity *cat : mGameState.cats[type])
+        {
+            if (cat->isActive()) continue;
+
+            Vector2 pos = mGameState.map->cellToPixel(LEVEL_WIDTH - 1, row);
+            pos.x = mGameState.map->getRightBoundary() - 40.0f
+                    + GetRandomValue(0, 60);       
+
+            cat->setPosition(pos);
+            cat->setAIState(WALKING);
+            cat->resetEating();
+            cat->activate();
+            break;
+        }
+    }
 }
 
 void LevelA::shutdown()
 {
-    delete mGameState.cat;
-    mGameState.cat = nullptr;
+    // delete mGameState.cat;
+    // mGameState.cat = nullptr;
     // delete mGameState.map;
     // mGameState.map = nullptr;
     // delete mGameState.beet;
@@ -557,6 +684,13 @@ void LevelA::shutdown()
     //     UnloadTexture(mCards[i].texture);
     //     mCards[i].texture = {};
     // }
+
+    for (int t = 0; t < CAT_TYPES; t++)
+    for (int i = 0; i < CATS_PER_TYPE; i++)
+    {
+        delete mGameState.cats[t][i];
+        mGameState.cats[t][i] = nullptr;
+    }
 
 
 

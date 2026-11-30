@@ -62,9 +62,14 @@ private:
     static constexpr float CAT_FRONT_OFFSET = 30.0f;  // cat centre -> nose, pixels
 
     // Entity *mCat = nullptr;
+    SpawnWave  mWaves[8]   = {};
+    int   mWaveCount  = 0;
+    int   mNextWave   = 0;
+    float mLevelTime  = 0.0f;
 
-    void spawnCat();
-    void updateCat();
+    void spawnCats(int count);
+
+
 
 
 public:
@@ -81,6 +86,7 @@ public:
     void render() override;
     void shutdown() override;
     void handleInput() override;
+    
 };
 
 #endif // LEVELA_H

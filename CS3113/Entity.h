@@ -85,6 +85,7 @@ private:
     float mAITime = 0.0f;
     void AICat();
     void AIFruit();
+    int  mReward = 50; 
 
 public:
     static constexpr int   DEFAULT_SIZE          = 250;
@@ -212,6 +213,8 @@ public:
         mEatTimer  = 0.0f;
         mFullness  = 0;
     }
+    void setReward(int r) { mReward = r; }   
+    int  getReward() const { return mReward; }
 };
 
 #endif // ENTITY_H

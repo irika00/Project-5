@@ -5,6 +5,11 @@
 
 constexpr int POOL_SIZE = 12;
 // constexpr int CARD_COUNT = 6;
+constexpr int CAT_TYPES     = 3;
+constexpr int CATS_PER_TYPE = 4;
+
+
+struct SpawnWave { float time; int count; };
 
 struct Card
 {
@@ -12,7 +17,8 @@ struct Card
     Rectangle rect;                // where the card sits on screen
     int       cost;
     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
-    int       bites;
+    int       bites; //bites per fruit
+    
 
 };
 
@@ -23,7 +29,8 @@ struct GameState
 
     Entity *xochitl;
 
-    Entity *cat;
+    // Entity *cat;
+    Entity *cats[CAT_TYPES][CATS_PER_TYPE] = {};
 
     //ignore
     Entity *tree;
@@ -43,6 +50,7 @@ struct GameState
     Sound jumpSound;
 
     SceneID nextSceneID;
+    bool gameOver = false;
     // Card    cards[CARD_COUNT] = {}; 
 
 };
