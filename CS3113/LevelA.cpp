@@ -8,6 +8,7 @@ LevelA::~LevelA() { shutdown(); }
 void LevelA::initialise()
 {
     mGameState.gameOver = false;
+    mStarted = false;
     mGameState.nextSceneID = NO_SCENE;
 
     mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
@@ -268,6 +269,7 @@ void LevelA::initialise()
 void LevelA::update(float deltaTime)
 {
     UpdateMusicStream(mGameState.bgm);
+    if (!mStarted) return;
 
     // mGameState.xochitl->update(
     //     deltaTime,      // delta time / fixed timestep
@@ -386,6 +388,7 @@ void LevelA::update(float deltaTime)
         else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
         {
             cat->deactivate();                  // hungry cat walked off left
+            mGameState.gameOver = true;
         }
         else if (state == WALKING)
         {
@@ -486,6 +489,19 @@ void LevelA::render()
 {
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
+
+    //to be deleted later - menu placeholder
+    if (!mStarted)
+    {
+        DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Color{ 0, 0, 0, 200 });
+
+        DrawText("CAT GARDEN",                              400, 200, 60, WHITE);
+        DrawText("Drag cards onto grass to plant fruit.",   400, 300, 28, WHITE);
+        DrawText("Feed cats until full. Don't let one reach the left edge!", 400, 340, 28, WHITE);
+        DrawText("Right-click or ESC cancels a drag.",      400, 380, 28, WHITE);
+        DrawText("Press ENTER to start",                    400, 480, 36, GREEN);
+    }
+
     mGameState.map->render();
 
     // ----- Hover highlight (only where a fruit could actually go) -----
@@ -555,6 +571,11 @@ void LevelA::render()
 }
 void LevelA::handleInput()
 {
+    if (!mStarted)
+    {
+        if (IsKeyPressed(KEY_ENTER)) mStarted = true;
+        return;
+    }
     Vector2 mouse = GetMousePosition();
     if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 
