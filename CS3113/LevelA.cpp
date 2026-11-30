@@ -8,7 +8,8 @@ LevelA::~LevelA() { shutdown(); }
 void LevelA::initialise()
 {
     mGameState.gameOver = false;
-    mStarted = false;
+    // mStarted = false;
+    mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
 
     mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
@@ -200,7 +201,7 @@ void LevelA::initialise()
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     mDraggedCard = -1;
-    mYarn        = 100;
+    mYarn        = 300;
     mYarnTimer   = 0.0f;
 
 
@@ -269,7 +270,7 @@ void LevelA::initialise()
 void LevelA::update(float deltaTime)
 {
     UpdateMusicStream(mGameState.bgm);
-    if (!mStarted) return;
+    // if (!mStarted) return;
 
     // mGameState.xochitl->update(
     //     deltaTime,      // delta time / fixed timestep
@@ -410,6 +411,18 @@ void LevelA::update(float deltaTime)
         }
     }
 
+    //win
+    if (mNextWave >= mWaveCount && !mGameState.gameOver)
+    {
+        bool anyCat = false;
+
+        for (int t = 0; t < CAT_TYPES; t++)
+            for (Entity *cat : mGameState.cats[t])
+                if (cat->isActive()) anyCat = true;
+
+        if (!anyCat) mGameState.won = true;
+    }
+
     // Free the grid cell of any fruit that was eaten whole
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++)
         if (mGrid[i] != nullptr && !mGrid[i]->isActive())
@@ -490,17 +503,7 @@ void LevelA::render()
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
 
-    //to be deleted later - menu placeholder
-    if (!mStarted)
-    {
-        DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Color{ 0, 0, 0, 200 });
 
-        DrawText("CAT GARDEN",                              400, 200, 60, WHITE);
-        DrawText("Drag cards onto grass to plant fruit.",   400, 300, 28, WHITE);
-        DrawText("Feed cats until full. Don't let one reach the left edge!", 400, 340, 28, WHITE);
-        DrawText("Right-click or ESC cancels a drag.",      400, 380, 28, WHITE);
-        DrawText("Press ENTER to start",                    400, 480, 36, GREEN);
-    }
 
     mGameState.map->render();
 
@@ -571,11 +574,11 @@ void LevelA::render()
 }
 void LevelA::handleInput()
 {
-    if (!mStarted)
-    {
-        if (IsKeyPressed(KEY_ENTER)) mStarted = true;
-        return;
-    }
+    // if (!mStarted)
+    // {
+    //     if (IsKeyPressed(KEY_ENTER)) mStarted = true;
+    //     return;
+    // }
     Vector2 mouse = GetMousePosition();
     if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 

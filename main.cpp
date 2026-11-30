@@ -28,6 +28,7 @@ void processInput();
 void update();
 void render();
 void shutdown();
+bool gStarted = false;
 
 void switchToScene(Scene *scene)
 {
@@ -59,6 +60,19 @@ void initialise()
 void processInput()
 {
     // gCurrentScene->getState().xochitl->resetMovement();
+    if (!gStarted)
+    {
+        if (IsKeyPressed(KEY_ENTER)) gStarted = true;
+        if (IsKeyPressed(KEY_Q) || WindowShouldClose()) gAppStatus = TERMINATED;
+        return;
+    }
+
+    if (gCurrentScene->getState().won)
+    {
+        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_Q) || WindowShouldClose())
+            gAppStatus = TERMINATED;
+        return;
+    }
 
     gCurrentScene->handleInput();
     // if      (IsKeyDown(KEY_A)) gCurrentScene->getState().xochitl->moveLeft();
@@ -79,6 +93,13 @@ void processInput()
 
 void update()
 {
+    if (!gStarted)
+    {
+        gPreviousTicks = (float) GetTime();   // don't let menu time pile up
+        return;
+    }
+
+    if (gCurrentScene->getState().won) return;
     float ticks = (float) GetTime();
     float deltaTime = ticks - gPreviousTicks;
     gPreviousTicks  = ticks;
@@ -106,6 +127,20 @@ void update()
 
 void render()
 {
+    if (!gStarted)
+    {
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        DrawText("CAT GARDEN",                              400, 200, 60, WHITE);
+        DrawText("Drag cards onto grass to plant fruit.",   400, 300, 28, WHITE);
+        DrawText("Feed cats until full. Don't let one reach the left edge!", 400, 340, 28, WHITE);
+        DrawText("Right-click or ESC cancels a drag.",      400, 380, 28, WHITE);
+        DrawText("Press ENTER to start",                    400, 480, 36, GREEN);
+
+        EndDrawing();
+        return;
+    }
     BeginDrawing();
     // BeginMode2D(gCamera);
     gShader.begin();
@@ -114,6 +149,17 @@ void render()
     gCurrentScene->render();
 
     gShader.end();
+
+    if (gCurrentScene->getState().won)
+    {
+        DrawRectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, Color{ 0, 0, 0, 150 });
+
+        const char *win = "YOU WIN!";
+        DrawText(win, (SCREEN_WIDTH - MeasureText(win, 80)) / 2, 300, 80, GOLD);
+
+        const char *sub = "Press ENTER to quit";
+        DrawText(sub, (SCREEN_WIDTH - MeasureText(sub, 30)) / 2, 420, 30, WHITE);
+    }
     EndMode2D();
     EndDrawing();
 }

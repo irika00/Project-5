@@ -68,7 +68,7 @@ private:
     float mLevelTime  = 0.0f;
 
     void spawnCats(int count);
-    bool mStarted = false;
+    // bool mStarted = false;
 
 
 
