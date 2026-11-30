@@ -7,7 +7,7 @@ enum Direction    { LEFT, UP, RIGHT, DOWN               }; // For walking
 enum EntityStatus { ACTIVE, INACTIVE                    };
 enum EntityType   { PLAYER, BLOCK, PLATFORM, NPC, EMPTY };
 enum AIType       { WANDERER, FOLLOWER, CAT, FRUIT };
-enum AIState      { WALKING, IDLE, FOLLOWING, EATING };
+enum AIState       { WALKING, IDLE, FOLLOWING, EATING, LEAVING };
 
 class Entity
 {
@@ -45,6 +45,15 @@ private:
 
     float mPatrolMinX = -1000.0f;  
     float mPatrolMaxX =  1000.0f;
+
+    int     mBitesLeft    = 0;       // fruit: bites remaining
+    int     mFullness     = 0;       // cat: bites eaten so far
+    int     mHunger       = 4;       // cat: bites needed before it leaves
+    float   mEatTimer     = 0.0f;
+    float   mBiteInterval = 1.0f;    // seconds per bite
+    Entity *mEatTarget    = nullptr;
+
+    // void tickEating(float deltaTime);
 
     EntityStatus mEntityStatus = ACTIVE;
     EntityType   mEntityType;
@@ -185,6 +194,24 @@ public:
         { mAIType = newType;                       }
     
     void setPatrolRange(float minX, float maxX) { mPatrolMinX = minX; mPatrolMaxX = maxX; }
+    void setBitesLeft(int bites) { mBitesLeft = bites; }
+    void setHunger(int hunger)   { mHunger    = hunger; }
+
+    void startEating(Entity *fruit)
+    {
+        mEatTarget = fruit;
+        mEatTimer  = 0.0f;
+        mAIState   = EATING;
+        fruit->mAIState = EATING;          // fruit starts shaking
+    }
+
+    void resetEating()                     // used when (re)spawning the cat
+    {
+        if (mEatTarget) mEatTarget->mAIState = IDLE;
+        mEatTarget = nullptr;
+        mEatTimer  = 0.0f;
+        mFullness  = 0;
+    }
 };
 
 #endif // ENTITY_H

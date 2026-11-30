@@ -151,6 +151,8 @@ void LevelA::initialise()
 
     //cards
     // CARD_COUNT = 3;
+
+    const int bites[CARD_COUNT] = { 2, 3, 6 };
    /* ----------- CARDS + FRUIT STOCK ----------- */
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
@@ -177,6 +179,7 @@ void LevelA::initialise()
         mCards[c].texture = LoadTexture(cardPaths[c]);
         mCards[c].rect    = { startX + c * (cardW + gap), cardY, cardW, cardH };
         mCards[c].cost    = costs[c];
+        mCards[c].bites = bites[c];
 
         for (int p = 0; p < POOL_SIZE; p++)
         {
@@ -189,12 +192,13 @@ void LevelA::initialise()
             f->setAIType(FRUIT);
             f->setAIState(IDLE);
             mCards[c].fruits[p] = f;
+
         }
     }
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     mDraggedCard = -1;
-    // mYarn        = 50000;
+    mYarn        = 100;
     mYarnTimer   = 0.0f;
 
 
@@ -210,8 +214,9 @@ void LevelA::initialise()
         "assets/game/cat1.png", ATLAS, { 72, 14 }, catAtlas, NPC
     );
     mGameState.cat->setAIType(CAT);
-    mGameState.cat->setSpeed(40);        // pixels per second
+    mGameState.cat->setSpeed(40);        
     mGameState.cat->setFrameSpeed(8);
+    mGameState.cat->setHunger(4);   // bites needed before it leaves
 
     spawnCat();
 
@@ -252,25 +257,67 @@ void LevelA::update(float deltaTime)
 
     
 
-    if (mGameState.cat->isActive())
+    // if (mGameState.cat->isActive())
+    // {
+    //     mGameState.cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
+
+    //     if (mGameState.cat->getAIState() != WALKING) return;
+
+    //     // Which cell is the cat's nose in?
+    //     Vector2 nose = { mGameState.cat->getPosition().x - CAT_FRONT_OFFSET,
+    //                     mGameState.cat->getPosition().y };
+    //     int col, row;
+    //     if (!mGameState.map->pixelToCell(nose, &col, &row)) return;
+
+    //     Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
+    //     if (fruit != nullptr && fruit->isActive())
+    //     {
+    //         mGameState.cat->setAIState(EATING);     // cat stops
+    //         fruit->setAIState(EATING);    // fruit starts shaking
+    //     }
+    // }
+
+    Entity *cat = mGameState.cat;
+
+    if (cat->isActive())
     {
-        mGameState.cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
+        AIState before = cat->getAIState();
+        cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
 
-        if (mGameState.cat->getAIState() != WALKING) return;
+        if (before == EATING && cat->getAIState() == LEAVING)
+            mYarn += CAT_REWARD;
 
-        // Which cell is the cat's nose in?
-        Vector2 nose = { mGameState.cat->getPosition().x - CAT_FRONT_OFFSET,
-                        mGameState.cat->getPosition().y };
-        int col, row;
-        if (!mGameState.map->pixelToCell(nose, &col, &row)) return;
+        float   x     = cat->getPosition().x;
+        AIState state = cat->getAIState();
 
-        Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
-        if (fruit != nullptr && fruit->isActive())
+        if (state == LEAVING && x > mGameState.map->getRightBoundary() + 120.0f)
         {
-            mGameState.cat->setAIState(EATING);     // cat stops
-            fruit->setAIState(EATING);    // fruit starts shaking
+            cat->deactivate();    // full cat walked off right
+            mYarn += CAT_REWARD;
+        }
+        else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
+        {
+            cat->deactivate();                         // walked off left
+        }
+        else if (state == WALKING)
+        {
+            // Is there a fruit under the cat's nose?
+            Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
+            int col, row;
+
+            if (mGameState.map->pixelToCell(nose, &col, &row))
+            {
+                Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
+                if (fruit != nullptr && fruit->isActive())
+                    cat->startEating(fruit);
+            }
         }
     }
+
+    // Free the grid cell of any fruit that was eaten whole
+    for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++)
+        if (mGrid[i] != nullptr && !mGrid[i]->isActive())
+            mGrid[i] = nullptr;
 
 
 
@@ -473,6 +520,7 @@ Entity *LevelA::plantFruit(int card, int col, int row)
         f->activate();
         f->setAIState(IDLE);
         f->setAngle(0.0f);
+        f->setBitesLeft(mCards[card].bites);
         mGrid[row * LEVEL_WIDTH + col] = f;
         return f;
     }
@@ -488,6 +536,7 @@ void LevelA::spawnCat()
 
     mGameState.cat->setPosition(pos);
     mGameState.cat->setAIState(WALKING);
+    mGameState.cat->resetEating();
     mGameState.cat->activate();
 }
 

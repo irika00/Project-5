@@ -335,6 +335,44 @@ void Entity::update(
 
     mAITime += deltaTime;
     if (mEntityType == NPC) AIActivate(player);
+
+    if (mAIType == CAT && mAIState == EATING)
+    {
+        // Fruit vanished underneath us: keep walking
+        if (mEatTarget == nullptr || !mEatTarget->isActive())
+        {
+            mEatTarget = nullptr;
+            mAIState   = WALKING;
+        }
+        else
+        {
+            mEatTimer += deltaTime;
+
+            if (mEatTimer >= mBiteInterval)
+            {
+                mEatTimer -= mBiteInterval;
+
+                // One bite
+                mEatTarget->mBitesLeft--;
+                mFullness++;
+
+                if (mEatTarget->mBitesLeft <= 0)
+                    mEatTarget->deactivate();          // fruit eaten whole
+
+                if (mFullness >= mHunger)
+                {
+                    mEatTarget->mAIState = IDLE;       // stop shaking (if it survived)
+                    mEatTarget = nullptr;
+                    mAIState   = LEAVING;              // full: head right
+                }
+                else if (!mEatTarget->isActive())
+                {
+                    mEatTarget = nullptr;
+                    mAIState   = WALKING;              // still hungry: next fruit
+                }
+            }
+        }
+    }
 }
 
 void Entity::render()
@@ -400,8 +438,13 @@ void Entity::displayCollider()
 
 void Entity::AICat()
 {
-    if      (mAIState == WALKING) moveLeft();
-    else if (mAIState == EATING)  resetMovement();
+    switch (mAIState)
+    {
+        case WALKING: moveLeft();      break;
+        case EATING:  resetMovement(); break;
+        case LEAVING: moveRight();     break;
+        default: break;
+    }
 }
 
 void Entity::AIFruit()
@@ -413,3 +456,6 @@ void Entity::AIFruit()
 
     mAngle = sinf(mAITime * speed) * amount;
 }
+
+
+

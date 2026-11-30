@@ -36,6 +36,7 @@ private:
     };
 
     static constexpr int CARD_COUNT = 3;
+    static constexpr int CAT_REWARD = 30;
     // static constexpr int POOL_SIZE  = 12;   // max fruits on the lawn per card
 
     // struct Card
@@ -51,7 +52,7 @@ private:
 
     Entity *mGrid[LEVEL_WIDTH * LEVEL_HEIGHT] = {};  // fruit in each cell or nullptr
 
-    int   mYarn      = 5000000;
+    int   mYarn      = 50;
     float mYarnTimer = 0.0f;
 
     bool    canPlantAt(int col, int row) const;

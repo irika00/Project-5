@@ -12,6 +12,8 @@ struct Card
     Rectangle rect;                // where the card sits on screen
     int       cost;
     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
+    int       bites;
+
 };
 
 struct GameState
