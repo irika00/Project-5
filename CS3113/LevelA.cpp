@@ -232,8 +232,8 @@ void LevelA::initialise()
     const int reward[CAT_TYPES] = { 30, 50, 80 };
 
     std::map<Direction, std::vector<int>> catAtlas = {
-        { LEFT,  { 57, 58, 59, 60, 61, 62 } },
-        { RIGHT, { 71, 72, 73, 74, 75, 76 } },
+        { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
+        { RIGHT, { 71, 72, 73, 74, 75, 76,  71, 72, 73, 74, 75, 76, 71, 72} },
     };
 
     for (int t = 0; t < CAT_TYPES; t++)
