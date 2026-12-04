@@ -95,7 +95,7 @@ void update()
 {
     if (!gStarted)
     {
-        gPreviousTicks = (float) GetTime();   // don't let menu time pile up
+        gPreviousTicks = (float) GetTime();   
         return;
     }
 
