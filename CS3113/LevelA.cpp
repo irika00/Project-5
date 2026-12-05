@@ -12,9 +12,9 @@ void LevelA::initialise()
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
 
-    mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
-    SetMusicVolume(mGameState.bgm, 0.33f);
-    PlayMusicStream(mGameState.bgm);
+    // mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
+    // SetMusicVolume(mGameState.bgm, 0.33f);
+    // PlayMusicStream(mGameState.bgm);
 
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
 
@@ -261,8 +261,8 @@ void LevelA::initialise()
     mWaves[2] = { 40.0f, 1 };
     mWaves[3] = { 60.0f, 1 };
     mWaves[4] = { 70.0f, 2 };
-    mWaves[5] = { 80.0f, 2 };
-    mWaveCount = 6;
+    // mWaves[5] = { 80.0f, 2 };
+    mWaveCount = 5;
     mNextWave  = 0;
     mLevelTime = 0.0f;
     
@@ -270,7 +270,7 @@ void LevelA::initialise()
 
 void LevelA::update(float deltaTime)
 {
-    UpdateMusicStream(mGameState.bgm);
+    // UpdateMusicStream(mGameState.bgm);
     // if (!mStarted) return;
 
     // mGameState.xochitl->update(
@@ -732,8 +732,8 @@ void LevelA::shutdown()
     }
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
-    UnloadMusicStream(mGameState.bgm);
-    mGameState.bgm = {};
+    // UnloadMusicStream(mGameState.bgm);
+    // mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);
     mGameState.jumpSound = {};
 }
