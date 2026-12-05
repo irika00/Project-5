@@ -503,9 +503,6 @@ void LevelA::render()
 {
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
-
-
-
     mGameState.map->render();
 
     // ----- Hover highlight (only where a fruit could actually go) -----
@@ -525,7 +522,6 @@ void LevelA::render()
         for (Entity *f : mCards[c].fruits)
             f->render();
 
-    // mGameState.xochitl->render();
     // mGameState.cat->render();
     for (int t = 0; t < CAT_TYPES; t++)
         for (Entity *cat : mGameState.cats[t])

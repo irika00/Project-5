@@ -39,7 +39,7 @@ void Win::render()
 
     DrawTexturePro(win,
     { 0, 0, (float) win.width, (float) win.height },
-    { 0, 0, (float) 1152, (float) 792 },
+    { 0, 0, (float) 1300, (float) 800 },
     { 0, 0 }, 0.0f, WHITE);
 
 

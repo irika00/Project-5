@@ -27,7 +27,7 @@
 **/
 
 // Global Constants
-constexpr int SCREEN_WIDTH  = 1300,
+constexpr int SCREEN_WIDTH  = 1300, //1300
               SCREEN_HEIGHT = 800,
               FPS           = 120;
 
@@ -43,7 +43,7 @@ float gPreviousTicks   = 0.0f,
 Scene                     *gCurrentScene =  nullptr;
 std::map<SceneID, Scene *> gLevels       = {};
 
-// Camera2D gCamera = { 0 };
+Camera2D gCamera = { 0 };
 ShaderProgram gShader;
 Vector2 gLightPosition = { 0.0f, 0.0f };
 
@@ -54,14 +54,14 @@ void processInput();
 void update();
 void render();
 void shutdown();
-bool gStarted = false;
+// bool gStarted = false;
 
 void switchToScene(Scene *scene)
 {
     if (gCurrentScene) gCurrentScene->shutdown();
     gCurrentScene = scene;
     gCurrentScene->initialise();
-    // gCamera.target = gCurrentScene->getState().xochitl->getPosition();
+    // gCamera.target = ORIGIN;
 }
 
 void initialise()
@@ -79,7 +79,7 @@ void initialise()
     gLevels[WIN] = new Win(ORIGIN, "#FFFFFF");
     gLevels[LOSE] = new Lose(ORIGIN, "#FFFFFF");
 
-    switchToScene(gLevels[LEVEL_A]);
+    switchToScene(gLevels[WELCOME]);
 
     // gCamera.offset   = ORIGIN;
     // gCamera.rotation = 0.0f;
@@ -91,19 +91,28 @@ void initialise()
 void processInput()
 {
     // gCurrentScene->getState().xochitl->resetMovement();
-    if (!gStarted)
-    {
-        if (IsKeyPressed(KEY_ENTER)) gStarted = true;
-        if (IsKeyPressed(KEY_Q) || WindowShouldClose()) gAppStatus = TERMINATED;
-        return;
-    }
+    // if (!gStarted)
+    // {
+    //     if (IsKeyPressed(KEY_ENTER)) gStarted = true;
+    //     if (IsKeyPressed(KEY_Q) || WindowShouldClose()) gAppStatus = TERMINATED;
+    //     return;
+    // }
 
-    if (gCurrentScene->getState().won)
+    if (IsKeyPressed(KEY_ENTER) && gCurrentScene == gLevels[WELCOME])
     {
-        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_Q) || WindowShouldClose())
-            gAppStatus = TERMINATED;
-        return;
+        switchToScene(gLevels[LEVEL_A]);
     }
+    else if (IsKeyPressed(KEY_ENTER)) 
+    {
+        switchToScene(gLevels[WELCOME]);
+    
+    }
+    // if (gCurrentScene->getState().won)
+    // {
+    //     if (IsKeyPressed(KEY_Q) || WindowShouldClose())
+    //         gAppStatus = TERMINATED;
+    //     return;
+    // }
 
     gCurrentScene->handleInput();
     // if      (IsKeyDown(KEY_A)) gCurrentScene->getState().xochitl->moveLeft();
@@ -124,11 +133,11 @@ void processInput()
 
 void update()
 {
-    if (!gStarted)
-    {
-        gPreviousTicks = (float) GetTime();   
-        return;
-    }
+    // if (!gStarted)
+    // {
+    // gPreviousTicks = (float) GetTime();   
+    //     return;
+    // }
 
     if (gCurrentScene->getState().won) return;
     float ticks = (float) GetTime();
@@ -158,40 +167,50 @@ void update()
 
 void render()
 {
-    if (!gStarted)
-    {
-        BeginDrawing();
-        ClearBackground(BLACK);
+    // if (!gStarted)
+    // {
+        // BeginDrawing();
+        // ClearBackground(BLACK);
 
-        DrawText("CAT GARDEN",                              400, 200, 60, WHITE);
-        DrawText("Drag cards onto grass to plant fruit.",   400, 300, 28, WHITE);
-        DrawText("Feed cats until full. Don't let one reach the left edge!", 400, 340, 28, WHITE);
-        DrawText("Right-click or ESC cancels a drag.",      400, 380, 28, WHITE);
-        DrawText("Press ENTER to start",                    400, 480, 36, GREEN);
+        // DrawText("CAT GARDEN",                              400, 200, 60, WHITE);
+        // DrawText("Drag cards onto grass to plant fruit.",   400, 300, 28, WHITE);
+        // DrawText("Feed cats until full. Don't let one reach the left edge!", 400, 340, 28, WHITE);
+        // DrawText("Right-click or ESC cancels a drag.",      400, 380, 28, WHITE);
+        // DrawText("Press ENTER to start",                    400, 480, 36, GREEN);
 
-        EndDrawing();
-        return;
-    }
+        // EndDrawing();
+    //     return;
+    // }
     BeginDrawing();
-    // BeginMode2D(gCamera);
-    gShader.begin();
-
-    gShader.setVector2("lightPosition", gLightPosition);
-    gCurrentScene->render();
-
-    gShader.end();
-
-    if (gCurrentScene->getState().won)
+    if (gCurrentScene == gLevels[WELCOME] || gCurrentScene == gLevels[WIN] || gCurrentScene == gLevels[LOSE])
     {
-        DrawRectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, Color{ 0, 0, 0, 150 });
-
-        const char *win = "YOU WIN!";
-        DrawText(win, (SCREEN_WIDTH - MeasureText(win, 80)) / 2, 300, 80, GOLD);
-
-        const char *sub = "Press ENTER to quit";
-        DrawText(sub, (SCREEN_WIDTH - MeasureText(sub, 30)) / 2, 420, 30, WHITE);
+        gCurrentScene->render();          // no camera
     }
-    EndMode2D();
+    else
+    {
+        gShader.begin();
+
+        gShader.setVector2("lightPosition", gLightPosition);
+        gCurrentScene->render();
+
+        gShader.end();
+
+        // if (gCurrentScene->getState().won)
+        // {
+            // DrawRectangle(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, Color{ 0, 0, 0, 150 });
+
+            // const char *win = "YOU WIN!";
+            // DrawText(win, (SCREEN_WIDTH - MeasureText(win, 80)) / 2, 300, 80, GOLD);
+
+            // const char *sub = "Press ENTER to quit";
+            // DrawText(sub, (SCREEN_WIDTH - MeasureText(sub, 30)) / 2, 420, 30, WHITE);
+
+        //     switchToScene(gLevels[LEVEL_B]);
+        // }
+        EndMode2D();
+
+    }
+
     EndDrawing();
 }
 
@@ -215,7 +234,11 @@ int main(void)
     {
         processInput();
         update();
-        if (gCurrentScene->getState().gameOver) gAppStatus = TERMINATED;
+        if (gCurrentScene->getState().gameOver) 
+        {
+            switchToScene(gLevels[LOSE]);
+
+        }
 
         if (gCurrentScene->getState().nextSceneID != NO_SCENE)
         {

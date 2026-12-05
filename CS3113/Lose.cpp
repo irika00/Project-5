@@ -39,7 +39,7 @@ void Lose::render()
 
     DrawTexturePro(lose,
     { 0, 0, (float) lose.width, (float) lose.height },
-    { 0, 0, (float) 1152, (float) 792 },
+    { 0, 0, (float) 1300, (float) 800 },
     { 0, 0 }, 0.0f, WHITE);
 
 

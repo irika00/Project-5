@@ -58,8 +58,8 @@ private:
     bool    canPlantAt(int col, int row) const;
     Entity *plantFruit(int card, int col, int row);
 
-    static constexpr int   FIRST_LANE_ROW   = 3;      // first grass row
-    static constexpr float CAT_FRONT_OFFSET = 30.0f;  // cat centre -> nose, pixels
+    static constexpr int   FIRST_LANE_ROW   = 3;      
+    static constexpr float CAT_FRONT_OFFSET = 30.0f; 
 
     // Entity *mCat = nullptr;
     SpawnWave  mWaves[5]   = {};

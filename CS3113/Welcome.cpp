@@ -39,7 +39,7 @@ void Welcome::render()
 
     DrawTexturePro(welcome,
     { 0, 0, (float) welcome.width, (float) welcome.height },
-    { 0, 0, (float) 1152, (float) 792 },
+    { 0, 0, (float) 1300, (float) 800 },
     { 0, 0 }, 0.0f, WHITE);
 
 
