@@ -36,6 +36,19 @@ ifeq ($(wildcard CS3113/LevelB.cpp),CS3113/LevelB.cpp)
     SRCS += CS3113/LevelB.cpp
 endif
 
+ifeq ($(wildcard CS3113/Welcome.cpp),CS3113/Welcome.cpp)
+    SRCS += CS3113/Welcome.cpp
+endif
+
+
+ifeq ($(wildcard CS3113/Win.cpp),CS3113/Win.cpp)
+    SRCS += CS3113/Win.cpp
+endif
+
+ifeq ($(wildcard CS3113/Lose.cpp),CS3113/Lose.cpp)
+    SRCS += CS3113/Lose.cpp
+endif
+
 # Add the Effects library if it exists
 ifeq ($(wildcard CS3113/Effects.cpp),CS3113/Effects.cpp)
     SRCS += CS3113/Effects.cpp
