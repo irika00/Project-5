@@ -333,8 +333,8 @@ void Entity::update(
         (mIsCollidingBottom || mAIType == CAT))
         animate(deltaTime);
 
-    mAITime += deltaTime;
-    if (mEntityType == NPC) AIActivate(player);
+    // mAITime += deltaTime;
+    // if (mEntityType == NPC) AIActivate(player);
 
     if (mAIType == CAT && mAIState == EATING)
     {

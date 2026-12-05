@@ -232,8 +232,9 @@ void LevelA::initialise()
     const int reward[CAT_TYPES] = { 30, 50, 80 };
 
     std::map<Direction, std::vector<int>> catAtlas = {
-        { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
-        { RIGHT, { 71, 72, 73, 74, 75, 76,  71, 72, 73, 74, 75, 76, 71, 72} },
+        // { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
+        { LEFT,  { 57, 58, 59, 60, 61} },
+        { RIGHT, { 71, 72, 73, 74, 75} },
     };
 
     for (int t = 0; t < CAT_TYPES; t++)
@@ -258,9 +259,9 @@ void LevelA::initialise()
     mWaves[0] = {  3.0f, 1 };
     mWaves[1] = {  20.0f, 1 };
     mWaves[2] = { 40.0f, 1 };
-    mWaves[3] = { 60.0f, 2 };
+    mWaves[3] = { 60.0f, 1 };
     mWaves[4] = { 70.0f, 2 };
-    mWaves[5] = { 80.0f, 3 };
+    mWaves[5] = { 80.0f, 2 };
     mWaveCount = 6;
     mNextWave  = 0;
     mLevelTime = 0.0f;
