@@ -1,5 +1,31 @@
 #include "CS3113/ShaderProgram.h"
 
+#include "CS3113/LevelB.h"
+#include "CS3113/LevelA.h"
+#include "CS3113/LevelC.h"
+#include "CS3113/Welcome.h"
+#include "CS3113/Win.h"
+#include "CS3113/Lose.h"
+
+
+/**
+
+* Author: Irika Aggarwal
+
+* Assignment: Student’s Choice
+
+* Date due: Dec 7, 2:00pm
+
+* I pledge that I have completed this assignment without
+
+* collaborating with anyone else, in conformance with the
+
+* NYU School of Engineering Policies and Procedures on
+
+* Academic Misconduct.
+
+**/
+
 // Global Constants
 constexpr int SCREEN_WIDTH  = 1300,
               SCREEN_HEIGHT = 800,
@@ -45,8 +71,13 @@ void initialise()
 
     gShader.load("shaders/vertex.glsl", "shaders/fragment.glsl");
 
+    gLevels[WELCOME] = new Welcome(ORIGIN, "#FFFFFF");
+
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#C0897E");
     gLevels[LEVEL_B] = new LevelB(ORIGIN, "#011627");
+    //gLevels[LEVEL_C] = new LevelC(ORIGIN, "#FFFFFF");
+    gLevels[WIN] = new Win(ORIGIN, "#FFFFFF");
+    gLevels[LOSE] = new Lose(ORIGIN, "#FFFFFF");
 
     switchToScene(gLevels[LEVEL_A]);
 
