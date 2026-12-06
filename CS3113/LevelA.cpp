@@ -316,7 +316,8 @@ void LevelA::render()
 
     mGameState.map->render();
 
-    // ----- Hover highlight (only where a fruit could actually go) -----
+
+    //hover 
     int col, row;
     if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
         canPlantAt(col, row))

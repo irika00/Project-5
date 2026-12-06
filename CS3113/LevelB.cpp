@@ -311,7 +311,7 @@ void LevelB::update(float deltaTime)
 
 
     //if (mGameState.xochitl->getPosition().y > END_GAME_THRESHOLD) mGameState.nextSceneID = LEVEL_B;
-    if (mGameState.won) mGameState.nextSceneID = LEVEL_B;
+    if (mGameState.won) mGameState.nextSceneID = LEVEL_C;
 }
 
 void LevelB::render()
@@ -320,7 +320,6 @@ void LevelB::render()
 
     mGameState.map->render();
 
-    // ----- Hover highlight (only where a fruit could actually go) -----
     int col, row;
     if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
         canPlantAt(col, row))
