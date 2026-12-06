@@ -2,9 +2,10 @@
 #define LEVELB_H
 
 #include "Scene.h"
+#include "LevelA.h"
 
-constexpr int LEVEL_WIDTH  = 18,
-              LEVEL_HEIGHT =  11;
+// constexpr int LEVEL_WIDTH  = 18,
+//               LEVEL_HEIGHT =  11;
 
 class LevelB : public Scene
 {

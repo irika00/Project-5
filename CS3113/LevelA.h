@@ -47,7 +47,7 @@ private:
     //     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
     // };
 
-    Card mCards[CARD_COUNT] = {};
+    //Card mCards[CARD_COUNT] = {};
     int  mDraggedCard = -1;            // -1 = not dragging
 
     Entity *mGrid[LEVEL_WIDTH * LEVEL_HEIGHT] = {};  // fruit in each cell or nullptr
@@ -69,6 +69,7 @@ private:
 
     void spawnCats(int count);
     // bool mStarted = false;
+    Shader mRedShader = {};
 
 
 

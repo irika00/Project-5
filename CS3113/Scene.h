@@ -53,7 +53,7 @@ struct GameState
     SceneID nextSceneID;
     bool gameOver = false;
     bool won = false;
-    // Card    cards[CARD_COUNT] = {}; 
+    Card  cards[10] = {}; 
 
 };
 

@@ -15,7 +15,7 @@ void LevelA::initialise()
     // mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
     // SetMusicVolume(mGameState.bgm, 0.33f);
     // PlayMusicStream(mGameState.bgm);
-
+    mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
 
     /* ----------- MAP ----------- */
@@ -155,7 +155,7 @@ void LevelA::initialise()
     //cards
     // CARD_COUNT = 3;
 
-    const int bites[CARD_COUNT] = { 2, 3, 6 };
+    const int bites[CARD_COUNT] = { 3,4, 7 };
    /* ----------- CARDS + FRUIT STOCK ----------- */
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
@@ -179,10 +179,10 @@ void LevelA::initialise()
 
     for (int c = 0; c < CARD_COUNT; c++)
     {
-        mCards[c].texture = LoadTexture(cardPaths[c]);
-        mCards[c].rect    = { startX + c * (cardW + gap), cardY, cardW, cardH };
-        mCards[c].cost    = costs[c];
-        mCards[c].bites = bites[c];
+        mGameState.cards[c].texture = LoadTexture(cardPaths[c]);
+        mGameState.cards[c].rect    = { startX + c * (cardW + gap), cardY, cardW, cardH };
+        mGameState.cards[c].cost    = costs[c];
+        mGameState.cards[c].bites = bites[c];
 
         for (int p = 0; p < POOL_SIZE; p++)
         {
@@ -194,7 +194,7 @@ void LevelA::initialise()
             f->deactivate();           // sits in stock until planted
             f->setAIType(FRUIT);
             f->setAIState(IDLE);
-            mCards[c].fruits[p] = f;
+            mGameState.cards[c].fruits[p] = f;
 
         }
     }
@@ -297,7 +297,7 @@ void LevelA::update(float deltaTime)
     }
 
     for (int c = 0; c < CARD_COUNT; c++)
-    for (Entity *f : mCards[c].fruits)
+    for (Entity *f : mGameState.cards[c].fruits)
         f->update(deltaTime, nullptr, nullptr, nullptr, 0);
 
     
@@ -457,12 +457,12 @@ void LevelA::update(float deltaTime)
 //     for (int i = 0; i < CARD_COUNT; i++)
 //     {
 //         Color tint = (i == mDraggedCard) ? GRAY : WHITE; // dim the one being dragged
-//         Texture2D &t = mCards[i].texture;
+//         Texture2D &t = mGameState.cards[i].texture;
 
 //         DrawTexturePro(
 //             t,
 //             { 0.0f, 0.0f, (float) t.width, (float) t.height },
-//             mCards[i].rect,
+//             mGameState.cards[i].rect,
 //             { 0.0f, 0.0f }, 0.0f, tint
 //         );
 //     }
@@ -479,9 +479,9 @@ void LevelA::update(float deltaTime)
 //         Color  tint = valid ? Color{ 255, 255, 255, 170 }
 //                             : Color{ 255, 120, 120, 170 };
 
-//         Texture2D &t = mCards[mDraggedCard].texture;
-//         float w = mCards[mDraggedCard].rect.width;
-//         float h = mCards[mDraggedCard].rect.height;
+//         Texture2D &t = mGameState.cards[mDraggedCard].texture;
+//         float w = mGameState.cards[mDraggedCard].rect.width;
+//         float h = mGameState.cards[mDraggedCard].rect.height;
 
 //         DrawTexturePro(
 //             t,
@@ -518,9 +518,19 @@ void LevelA::render()
     }
 
     // fruits
+    // for (int c = 0; c < CARD_COUNT; c++)
+    //     for (Entity *f : mGameState.cards[c].fruits)
+    //         f->render();
+
     for (int c = 0; c < CARD_COUNT; c++)
-        for (Entity *f : mCards[c].fruits)
+        for (Entity *f : mGameState.cards[c].fruits)
+        {
+            bool low = f->isActive() && f->getBitesLeft() <= 2;   // last bite
+
+            if (low) BeginShaderMode(mRedShader);
             f->render();
+            if (low) EndShaderMode();
+        }
 
     // mGameState.cat->render();
     for (int t = 0; t < CAT_TYPES; t++)
@@ -531,14 +541,14 @@ void LevelA::render()
     for (int i = 0; i < CARD_COUNT; i++)
     {
         Color tint = (i == mDraggedCard)    ? GRAY
-                   : (mYarn < mCards[i].cost) ? DARKGRAY
+                   : (mYarn < mGameState.cards[i].cost) ? DARKGRAY
                                               : WHITE;
-        Texture2D &t = mCards[i].texture;
+        Texture2D &t = mGameState.cards[i].texture;
 
         DrawTexturePro(
             t,
             { 0.0f, 0.0f, (float) t.width, (float) t.height },
-            mCards[i].rect,
+            mGameState.cards[i].rect,
             { 0.0f, 0.0f }, 0.0f, tint
         );
     }
@@ -557,7 +567,7 @@ void LevelA::render()
         Color   tint = valid ? Color{ 255, 255, 255, 170 }
                              : Color{ 255, 120, 120, 170 };
 
-        Card &card = mCards[mDraggedCard];
+        Card &card = mGameState.cards[mDraggedCard];
 
         
         DrawTexturePro(
@@ -586,8 +596,8 @@ void LevelA::handleInput()
         {
             for (int i = 0; i < CARD_COUNT; i++)
             {
-                if (CheckCollisionPointRec(mouse, mCards[i].rect) &&
-                    mYarn >= mCards[i].cost)
+                if (CheckCollisionPointRec(mouse, mGameState.cards[i].rect) &&
+                    mYarn >= mGameState.cards[i].cost)
                 {
                     mDraggedCard = i;
                     break;
@@ -609,11 +619,11 @@ void LevelA::handleInput()
         int col, row;
         if (mGameState.map->pixelToCell(mouse, &col, &row) &&
             canPlantAt(col, row) &&
-            mYarn >= mCards[mDraggedCard].cost)
+            mYarn >= mGameState.cards[mDraggedCard].cost)
         {
             // Only spend yarn if planting actually succeeded
             if (plantFruit(mDraggedCard, col, row) != nullptr)
-                mYarn -= mCards[mDraggedCard].cost;
+                mYarn -= mGameState.cards[mDraggedCard].cost;
         }
 
         mDraggedCard = -1;
@@ -629,7 +639,7 @@ bool LevelA::canPlantAt(int col, int row) const
 // Returns the planted fruit, or nullptr if this card's stock is used up.
 Entity *LevelA::plantFruit(int card, int col, int row)
 {
-    for (Entity *f : mCards[card].fruits)
+    for (Entity *f : mGameState.cards[card].fruits)
     {
         if (f->isActive()) continue;
 
@@ -637,7 +647,7 @@ Entity *LevelA::plantFruit(int card, int col, int row)
         f->activate();
         f->setAIState(IDLE);
         f->setAngle(0.0f);
-        f->setBitesLeft(mCards[card].bites);
+        f->setBitesLeft(mGameState.cards[card].bites);
         mGrid[row * LEVEL_WIDTH + col] = f;
         return f;
     }
@@ -702,8 +712,8 @@ void LevelA::shutdown()
     // mGameState.pumpkin= nullptr;
     // for (int i = 0; i < CARD_COUNT; i++)
     // {
-    //     UnloadTexture(mCards[i].texture);
-    //     mCards[i].texture = {};
+    //     UnloadTexture(mGameState.cards[i].texture);
+    //     mGameState.cards[i].texture = {};
     // }
 
     for (int t = 0; t < CAT_TYPES; t++)
@@ -717,17 +727,19 @@ void LevelA::shutdown()
 
     for (int c = 0; c < CARD_COUNT; c++)
     {
-        UnloadTexture(mCards[c].texture);
-        mCards[c].texture = {};
+        UnloadTexture(mGameState.cards[c].texture);
+        mGameState.cards[c].texture = {};
 
         for (int p = 0; p < POOL_SIZE; p++)
         {
-            delete mCards[c].fruits[p];
-            mCards[c].fruits[p] = nullptr;
+            delete mGameState.cards[c].fruits[p];
+            mGameState.cards[c].fruits[p] = nullptr;
         }
     }
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
+    if (mRedShader.id != 0) UnloadShader(mRedShader);
+    mRedShader = {};
     // UnloadMusicStream(mGameState.bgm);
     // mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);
