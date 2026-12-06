@@ -29,28 +29,30 @@ void LevelC::initialise()
     );
 
 
-    const int bites[CARD_COUNT] = { 3,4,5,6, 7 };
+    const int bites[CARD_COUNT] = { 3,4,5,6, 7,8 };
    
    //CARDS , FRUITS
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
         "assets/game/card2.png",
-        "assets/game/card2.png",
+        "assets/game/card4.png",
+        "assets/game/card5.png",
         "assets/game/card3.png",
-        "assets/game/card3.png"
+        "assets/game/card6.png"
     };
     const char *fruitPaths[CARD_COUNT] = {
         "assets/game/mushroom.png",
         "assets/game/beet.png",
         "assets/game/peach.png",
         "assets/game/potato.png",
-        "assets/game/pumpkin.png"
+        "assets/game/pumpkin.png",
+        "assets/game/frog.png"
     };
-    const int costs[CARD_COUNT] = { 25, 50, 60, 65, 75};
+    const int costs[CARD_COUNT] = { 25, 50, 60, 65, 75,90};
 
     std::map<Direction, std::vector<int>> fruitAtlas = {
-        { RIGHT, { 10, 11, 12, 13, 14 } },
-        { LEFT,  { 23, 28, 28, 28, 28 } },
+    { RIGHT, { 10, 11, 12, 13, 14 } },
+    { LEFT,  { 23, 28, 28, 28, 28 } },
     };
 
     const float cardW = 60.0f, cardH = 60.0f, gap = 10.0f;
@@ -70,7 +72,7 @@ void LevelC::initialise()
                 fruitPaths[c], SINGLE, { 5, 10 }, fruitAtlas, NPC
             );
             f->setSpeed(0);
-            f->deactivate();           // sits in stock until planted
+            f->deactivate();           // sits until planted
             f->setAIType(FRUIT);
             f->setAIState(IDLE);
             mGameState.cards[c].fruits[p] = f;
@@ -80,27 +82,9 @@ void LevelC::initialise()
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     mDraggedCard = -1;
-    mYarn        = 250;
+    mYarn        = 300;
     mYarnTimer   = 0.0f;
 
-
-
-    /* ----------- CAT ----------- */
-    // std::map<Direction, std::vector<int>> catAtlas = {
-    //     { LEFT,  { 57, 58, 59, 60, 61, 62 } },
-    //     { RIGHT, { 71, 72, 73, 74, 75, 76 } },
-    // };
-
-    // mGameState.cat = new Entity(
-    //     { 0.0f, 0.0f }, { 200.0f, 200.0f },
-    //     "assets/game/cat1.png", ATLAS, { 72, 14 }, catAtlas, NPC
-    // );
-    // mGameState.cat->setAIType(CAT);
-    // mGameState.cat->setSpeed(40);        
-    // mGameState.cat->setFrameSpeed(8);
-    // mGameState.cat->setHunger(4);   // bites needed before it leaves
-
-    // spawnCat();
 
     
     const char *catPaths[CAT_TYPES] = {
@@ -111,7 +95,7 @@ void LevelC::initialise()
     const int reward[CAT_TYPES] = { 30, 50, 80 };
 
     std::map<Direction, std::vector<int>> catAtlas = {
-        // { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
+        
         { LEFT,  { 57, 58, 59, 60, 61} },
         { RIGHT, { 71, 72, 73, 74, 75} },
     };
@@ -139,7 +123,7 @@ void LevelC::initialise()
     mWaves[1] = {  20.0f, 2 };
     mWaves[2] = { 40.0f, 1 };
     mWaves[3] = { 60.0f, 2 };
-    mWaves[4] = { 70.0f, 2 };
+    mWaves[4] = { 70.0f, 3 };
     // mWaves[5] = { 80.0f, 2 };
     mWaveCount = 5;
     mNextWave  = 0;

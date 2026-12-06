@@ -77,7 +77,7 @@ void initialise()
 
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#C0897E");
     gLevels[LEVEL_B] = new LevelB(ORIGIN, "#011627");
-    //gLevels[LEVEL_C] = new LevelC(ORIGIN, "#FFFFFF");
+    gLevels[LEVEL_C] = new LevelC(ORIGIN, "#FFFFFF");
     gLevels[WIN] = new Win(ORIGIN, "#FFFFFF");
     gLevels[LOSE] = new Lose(ORIGIN, "#FFFFFF");
 

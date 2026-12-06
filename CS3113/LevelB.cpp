@@ -32,11 +32,12 @@ void LevelB::initialise()
     const int bites[CARD_COUNT] = { 3,4,5,6, 7 };
    
    //CARDS , FRUITS
+   
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
         "assets/game/card2.png",
-        "assets/game/card2.png",
-        "assets/game/card3.png",
+        "assets/game/card4.png",
+        "assets/game/card5.png",
         "assets/game/card3.png"
     };
     const char *fruitPaths[CARD_COUNT] = {
@@ -45,6 +46,7 @@ void LevelB::initialise()
         "assets/game/peach.png",
         "assets/game/potato.png",
         "assets/game/pumpkin.png"
+       
     };
     const int costs[CARD_COUNT] = { 25, 50, 60, 65, 75};
 
