@@ -1,6 +1,5 @@
 #ifndef LEVELB_H
 #define LEVELB_H
-
 #include "Scene.h"
 #include "LevelA.h"
 
@@ -36,7 +35,7 @@ private:
 
     };
 
-    static constexpr int CARD_COUNT = 3;
+    static constexpr int CARD_COUNT = 5;
     static constexpr int CAT_REWARD = 30;
     // static constexpr int POOL_SIZE  = 12;   // max fruits on the lawn per card
 
@@ -48,7 +47,6 @@ private:
     //     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
     // };
 
-    Card mCards[CARD_COUNT] = {};
     int  mDraggedCard = -1;            // -1 = not dragging
 
     Entity *mGrid[LEVEL_WIDTH * LEVEL_HEIGHT] = {};  // fruit in each cell or nullptr
@@ -60,7 +58,7 @@ private:
     Entity *plantFruit(int card, int col, int row);
 
     static constexpr int   FIRST_LANE_ROW   = 3;      
-    static constexpr float CAT_FRONT_OFFSET = 30.0f;  
+    static constexpr float CAT_FRONT_OFFSET = 30.0f; 
 
     // Entity *mCat = nullptr;
     SpawnWave  mWaves[5]   = {};
@@ -70,6 +68,7 @@ private:
 
     void spawnCats(int count);
     // bool mStarted = false;
+    Shader mRedShader = {};
 
 
 
@@ -90,5 +89,4 @@ public:
     void handleInput() override;
     
 };
-
 #endif // LEVELB_H

@@ -4,7 +4,6 @@
 #include "Entity.h"
 
 constexpr int POOL_SIZE = 12;
-// constexpr int CARD_COUNT = 6;
 constexpr int CAT_TYPES     = 3;
 constexpr int CATS_PER_TYPE = 4;
 

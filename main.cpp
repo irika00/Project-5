@@ -109,12 +109,19 @@ void processInput()
         switchToScene(gLevels[WELCOME]);
     
     }
-    // if (gCurrentScene->getState().won)
-    // {
-    //     if (IsKeyPressed(KEY_Q) || WindowShouldClose())
-    //         gAppStatus = TERMINATED;
-    //     return;
-    // }
+
+    //for debugging
+
+    if (IsKeyPressed(KEY_ONE)) switchToScene(gLevels[LEVEL_A]);
+
+    
+    if (IsKeyPressed(KEY_TWO)) switchToScene(gLevels[LEVEL_B]);
+    if (IsKeyPressed(KEY_THREE)) switchToScene(gLevels[LEVEL_C]);
+    if (IsKeyPressed(KEY_FOUR)) switchToScene(gLevels[WELCOME]);
+    if (IsKeyPressed(KEY_FIVE)) switchToScene(gLevels[WIN]);
+    if (IsKeyPressed(KEY_SIX)) switchToScene(gLevels[LOSE]);
+
+
 
     gCurrentScene->handleInput();
     // if      (IsKeyDown(KEY_A)) gCurrentScene->getState().xochitl->moveLeft();
