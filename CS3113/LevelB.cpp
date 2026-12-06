@@ -12,9 +12,9 @@ void LevelB::initialise()
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
 
-    // mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
-    // SetMusicVolume(mGameState.bgm, 0.33f);
-    // PlayMusicStream(mGameState.bgm);
+    mGameState.bgm = LoadMusicStream("assets/game/bgmusic.mp3");
+    SetMusicVolume(mGameState.bgm, 0.33f);
+    PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
 
@@ -32,7 +32,7 @@ void LevelB::initialise()
     const int bites[CARD_COUNT] = { 3,4,5,6, 7 };
    
    //CARDS , FRUITS
-   
+
     const char *cardPaths[CARD_COUNT] = {
         "assets/game/card1.png",
         "assets/game/card2.png",
@@ -127,6 +127,7 @@ void LevelB::initialise()
                 catPaths[t], ATLAS, { 72, 14 }, catAtlas, NPC
             );
             cat->setAIType(CAT);
+            if (t == 2) cat->setAIType(HOPPER);   
             cat->setSpeed(speed[t]);
             cat->setFrameSpeed(8);
             cat->setHunger(hunger[t]);
@@ -138,7 +139,7 @@ void LevelB::initialise()
 
     
     mWaves[0] = {  3.0f, 1 };
-    mWaves[1] = {  20.0f, 2 };
+    mWaves[1] = {  20.0f, 1};
     mWaves[2] = { 40.0f, 1 };
     mWaves[3] = { 60.0f, 2 };
     mWaves[4] = { 70.0f, 2 };
@@ -151,7 +152,7 @@ void LevelB::initialise()
 
 void LevelB::update(float deltaTime)
 {
-    // UpdateMusicStream(mGameState.bgm);
+    UpdateMusicStream(mGameState.bgm);
     // if (!mStarted) return;
 
     // mGameState.xochitl->update(
@@ -493,13 +494,14 @@ void LevelB::spawnCats(int count)
 
     for (int n = 0; n < count; n++)
     {
-        // Pick a lane not already used in this wave (give up after 20 tries)
+        // Pick a lane not already used in this wave 
         int row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
         for (int tries = 0; rowUsed[row] && tries < 20; tries++)
             row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
         rowUsed[row] = true;
 
         int type = GetRandomValue(0, CAT_TYPES - 1);
+        if (type == 2) row = GetRandomValue(FIRST_LANE_ROW + 1, LEVEL_HEIGHT - 2);
 
         for (Entity *cat : mGameState.cats[type])
         {
@@ -512,6 +514,7 @@ void LevelB::spawnCats(int count)
             cat->setPosition(pos);
             cat->setAIState(WALKING);
             cat->resetEating();
+            cat->resetHop();
             cat->activate();
             break;
         }
@@ -546,8 +549,8 @@ void LevelB::shutdown()
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     if (mRedShader.id != 0) UnloadShader(mRedShader);
     mRedShader = {};
-    // UnloadMusicStream(mGameState.bgm);
-    // mGameState.bgm = {};
+    UnloadMusicStream(mGameState.bgm);
+    mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);
     mGameState.jumpSound = {};
 }

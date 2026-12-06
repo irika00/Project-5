@@ -6,7 +6,7 @@
 enum Direction    { LEFT, UP, RIGHT, DOWN               }; // For walking
 enum EntityStatus { ACTIVE, INACTIVE                    };
 enum EntityType   { PLAYER, BLOCK, PLATFORM, NPC, EMPTY };
-enum AIType       { WANDERER, FOLLOWER, CAT, FRUIT };
+enum AIType       { WANDERER, FOLLOWER, CAT, FRUIT, HOPPER};
 enum AIState       { WALKING, IDLE, FOLLOWING, EATING, LEAVING };
 
 class Entity
@@ -52,6 +52,8 @@ private:
     float   mEatTimer     = 0.0f;
     float   mBiteInterval = 1.0f;    // seconds per bite
     Entity *mEatTarget    = nullptr;
+    float mLastHop = 0.0f;
+    bool  mHopUp   = true;
 
     // void tickEating(float deltaTime);
 
@@ -214,6 +216,7 @@ public:
         mEatTimer  = 0.0f;
         mFullness  = 0;
     }
+    void resetHop() { mLastHop = mAITime; mHopUp = true; }
     void setReward(int r) { mReward = r; }   
     int  getReward() const { return mReward; }
 };

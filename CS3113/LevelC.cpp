@@ -12,9 +12,9 @@ void LevelC::initialise()
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
 
-    // mGameState.bgm = LoadMusicStream("assets/game/04 - Silent Forest.wav");
-    // SetMusicVolume(mGameState.bgm, 0.33f);
-    // PlayMusicStream(mGameState.bgm);
+    mGameState.bgm = LoadMusicStream("assets/game/bgmusic.mp3");
+    SetMusicVolume(mGameState.bgm, 0.33f);
+    PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
 
@@ -133,7 +133,7 @@ void LevelC::initialise()
 
 void LevelC::update(float deltaTime)
 {
-    // UpdateMusicStream(mGameState.bgm);
+    UpdateMusicStream(mGameState.bgm);
     // if (!mStarted) return;
 
     // mGameState.xochitl->update(
@@ -529,8 +529,8 @@ void LevelC::shutdown()
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     if (mRedShader.id != 0) UnloadShader(mRedShader);
     mRedShader = {};
-    // UnloadMusicStream(mGameState.bgm);
-    // mGameState.bgm = {};
+    UnloadMusicStream(mGameState.bgm);
+    mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);
     mGameState.jumpSound = {};
 }

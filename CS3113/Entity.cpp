@@ -286,6 +286,16 @@ void Entity::AIActivate(Entity *target)
         AICat();
         break;
 
+    case HOPPER:
+        AICat();                                        
+        if (mAIState == WALKING && mAITime - mLastHop >= 2.0f)
+        {
+            mLastHop    = mAITime;
+            mPosition.y += mHopUp ? -75.0f : 75.0f;    
+            mHopUp      = !mHopUp;
+        }
+        break;
+
     case FRUIT:
         AIFruit();
         break;
@@ -330,13 +340,13 @@ void Entity::update(
     checkCollisionX(map);
 
     if (mTextureType == ATLAS && GetLength(mMovement) != 0 &&
-        (mIsCollidingBottom || mAIType == CAT))
+        ((mIsCollidingBottom || mAIType == CAT || mAIType == HOPPER)))
         animate(deltaTime);
 
     // mAITime += deltaTime;
     // if (mEntityType == NPC) AIActivate(player);
 
-    if (mAIType == CAT && mAIState == EATING)
+    if ((mAIType == CAT || mAIType == HOPPER) && mAIState == EATING)
     {
         // Fruit vanished underneath us: keep walking
         if (mEatTarget == nullptr || !mEatTarget->isActive())
