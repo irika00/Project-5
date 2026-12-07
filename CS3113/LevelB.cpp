@@ -163,23 +163,6 @@ void LevelB::initialise()
 void LevelB::update(float deltaTime)
 {
     UpdateMusicStream(mGameState.bgm);
-    // if (!mStarted) return;
-
-    // mGameState.xochitl->update(
-    //     deltaTime,      // delta time / fixed timestep
-    //     nullptr,        // player
-    //     mGameState.map, // map
-    //     nullptr,        // collidable entities
-    //     0               // col. entity count
-    // );
-
-    // mGameState.beet->update(
-    //     deltaTime,      // delta time / fixed timestep
-    //     nullptr,        // player
-    //     mGameState.map, // map
-    //     nullptr,        // collidable entities
-    //     0               // col. entity count
-    // );
 
     mYarnTimer += deltaTime;
     if (mYarnTimer >= 1.0f)
@@ -291,10 +274,7 @@ void LevelB::render()
         DrawRectangleLinesEx(cell, 3.0f, WHITE);
     }
 
-    // fruits
-    // for (int c = 0; c < CARD_COUNT; c++)
-    //     for (Entity *f : mGameState.cards[c].fruits)
-    //         f->render();
+
 
     for (int c = 0; c < CARD_COUNT; c++)
         for (Entity *f : mGameState.cards[c].fruits)

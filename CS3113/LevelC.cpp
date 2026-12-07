@@ -8,7 +8,6 @@ LevelC::~LevelC() { shutdown(); }
 void LevelC::initialise()
 {
     mGameState.gameOver = false;
-    // mStarted = false;
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
     mBanner = LoadTexture("assets/game/level3.png");

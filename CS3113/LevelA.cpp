@@ -192,7 +192,7 @@ void LevelA::update(float deltaTime)
 
 
 
-        // Just got full: pay out immediately
+        
         if (before == EATING && cat->getAIState() == LEAVING)
             mYarn += cat->getReward();
 
@@ -251,14 +251,12 @@ void LevelA::update(float deltaTime)
         if (!anyHungry) mGameState.won = true;
     }
 
-    // Free the grid cell of any fruit that was eaten whole
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++)
         if (mGrid[i] != nullptr && !mGrid[i]->isActive())
             mGrid[i] = nullptr;
 
 
 
-    //if (mGameState.xochitl->getPosition().y > END_GAME_THRESHOLD) mGameState.nextSceneID = LEVEL_B;
     if (mGameState.won) mGameState.nextSceneID = LEVEL_B;
 }
 

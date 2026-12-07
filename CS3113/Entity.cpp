@@ -334,7 +334,7 @@ void Entity::update(
     resetColliderFlags();
 
     mVelocity.x = mMovement.x * mSpeed;
-    if (mAIType == HOPPER) mVelocity.y = mMovement.y * 150.0f;   // hop speed in px/s
+    if (mAIType == HOPPER) mVelocity.y = mMovement.y * 150.0f;   
 
     mVelocity.x += mAcceleration.x * deltaTime;
     mVelocity.y += mAcceleration.y * deltaTime;
@@ -358,8 +358,7 @@ void Entity::update(
         ((mIsCollidingBottom || mAIType == CAT || mAIType == HOPPER)))
         animate(deltaTime);
 
-    // mAITime += deltaTime;
-    // if (mEntityType == NPC) AIActivate(player);
+
 
     if ((mAIType == CAT || mAIType == HOPPER) && mAIState == EATING)
     {
