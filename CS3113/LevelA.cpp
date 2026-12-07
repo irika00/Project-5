@@ -114,7 +114,9 @@ void LevelA::initialise()
     std::map<Direction, std::vector<int>> catAtlas = {
         // { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
         { LEFT,  { 57, 58, 59, 60, 61} },
-        { RIGHT, { 71, 72, 73, 74, 75} },
+        { RIGHT, { 71, 72, 73, 74, 75} }
+        // { UP, { 117, 118, 119} },
+        //  {DOWN, { 103, 104, 105} }
     };
 
     for (int t = 0; t < CAT_TYPES; t++)
@@ -321,13 +323,14 @@ void LevelA::update(float deltaTime)
     //win
     if (mNextWave >= mWaveCount && !mGameState.gameOver)
     {
-        bool anyCat = false;
+        bool anyHungry = false;
 
         for (int t = 0; t < CAT_TYPES; t++)
             for (Entity *cat : mGameState.cats[t])
-                if (cat->isActive()) anyCat = true;
+                if (cat->isActive() && cat->getAIState() != LEAVING)
+                    anyHungry = true;
 
-        if (!anyCat) mGameState.won = true;
+        if (!anyHungry) mGameState.won = true;
     }
 
     // Free the grid cell of any fruit that was eaten whole
@@ -372,11 +375,6 @@ void LevelA::render()
                              tile, tile };
         DrawRectangleLinesEx(cell, 3.0f, YELLOW);
     }
-
-    // fruits
-    // for (int c = 0; c < CARD_COUNT; c++)
-    //     for (Entity *f : mGameState.cards[c].fruits)
-    //         f->render();
 
     for (int c = 0; c < CARD_COUNT; c++)
         for (Entity *f : mGameState.cards[c].fruits)

@@ -216,7 +216,7 @@ public:
         mEatTimer  = 0.0f;
         mFullness  = 0;
     }
-    void resetHop() { mLastHop = mAITime; mHopUp = true; }
+    void resetHop() { mLastHop = mAITime - 0.5f; mHopUp = false; }
     void setReward(int r) { mReward = r; }   
     int  getReward() const { return mReward; }
 };

@@ -287,13 +287,27 @@ void Entity::AIActivate(Entity *target)
         break;
 
     case HOPPER:
-        AICat();                                        
-        if (mAIState == WALKING && mAITime - mLastHop >= 2.0f)
+        AICat();                                    
+        if (mAIState == WALKING)
         {
-            mLastHop    = mAITime;
-            mPosition.y += mHopUp ? -75.0f : 75.0f;    
-            mHopUp      = !mHopUp;
+            float t = mAITime - mLastHop;
+
+            if (t >= 3.0f)                         
+            {
+                mLastHop = mAITime;
+                mHopUp   = !mHopUp;
+                t        = 0.0f;
+            }
+
+            if (t < 1.0f)                          
+            {
+                if (mHopUp) moveUp();
+                else        moveDown();
+            }
+
+            else mMovement.y = 0.0f;
         }
+        else mMovement.y = 0.0f;
         break;
 
     case FRUIT:
@@ -320,6 +334,7 @@ void Entity::update(
     resetColliderFlags();
 
     mVelocity.x = mMovement.x * mSpeed;
+    if (mAIType == HOPPER) mVelocity.y = mMovement.y * 150.0f;   // hop speed in px/s
 
     mVelocity.x += mAcceleration.x * deltaTime;
     mVelocity.y += mAcceleration.y * deltaTime;
@@ -348,7 +363,6 @@ void Entity::update(
 
     if ((mAIType == CAT || mAIType == HOPPER) && mAIState == EATING)
     {
-        // Fruit vanished underneath us: keep walking
         if (mEatTarget == nullptr || !mEatTarget->isActive())
         {
             mEatTarget = nullptr;

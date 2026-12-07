@@ -59,7 +59,7 @@ private:
 
     static constexpr int   FIRST_LANE_ROW   = 3;      
     static constexpr float CAT_FRONT_OFFSET = 30.0f; 
-
+    struct SpawnWave { float time; int count; int type; }; 
     // Entity *mCat = nullptr;
     SpawnWave  mWaves[5]   = {};
     int   mWaveCount  = 0;
@@ -87,6 +87,7 @@ public:
     void render() override;
     void shutdown() override;
     void handleInput() override;
+    void spawnCats(int count, int type = -1);
     
 };
 #endif // LEVELB_H

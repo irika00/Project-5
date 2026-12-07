@@ -16,7 +16,9 @@ void LevelC::initialise()
     SetMusicVolume(mGameState.bgm, 0.33f);
     PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
-    mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
+    mGameState.plantSound = LoadSound("assets/game/plant.wav");
+    mGameState.eatSound = LoadSound("assets/game/eat.wav");
+    
 
     /* ----------- MAP ----------- */
     mGameState.map = new Map(
@@ -95,9 +97,10 @@ void LevelC::initialise()
     const int reward[CAT_TYPES] = { 30, 50, 80 };
 
     std::map<Direction, std::vector<int>> catAtlas = {
-        
         { LEFT,  { 57, 58, 59, 60, 61} },
         { RIGHT, { 71, 72, 73, 74, 75} },
+        { DOWN, { 29, 30, 31, 32, 33} },
+         {UP, { 43, 44, 45, 46, 47} }
     };
 
     for (int t = 0; t < CAT_TYPES; t++)
@@ -109,6 +112,7 @@ void LevelC::initialise()
                 catPaths[t], ATLAS, { 72, 14 }, catAtlas, NPC
             );
             cat->setAIType(CAT);
+            if (t == 2) cat->setAIType(HOPPER); 
             cat->setSpeed(speed[t]);
             cat->setFrameSpeed(8);
             cat->setHunger(hunger[t]);
@@ -119,11 +123,16 @@ void LevelC::initialise()
     }
 
     
-    mWaves[0] = {  3.0f, 1 };
-    mWaves[1] = {  20.0f, 2 };
-    mWaves[2] = { 40.0f, 1 };
-    mWaves[3] = { 60.0f, 2 };
-    mWaves[4] = { 70.0f, 3 };
+    // mWaves[0] = {  3.0f, 1 };
+    // mWaves[1] = {  20.0f, 2 };
+    // mWaves[2] = { 40.0f, 1 };
+    // mWaves[3] = { 60.0f, 2 };
+    // mWaves[4] = { 70.0f, 3 };
+    mWaves[0] = {  3.0f, 2, 0 };  
+    mWaves[1] = { 20.0f, 1, 2 };   
+    mWaves[2] = { 40.0f, 2, 1 };   
+    mWaves[3] = { 60.0f, 2, 0 };   
+    mWaves[4] = { 70.0f, 2, 2 };   
     // mWaves[5] = { 80.0f, 2 };
     mWaveCount = 5;
     mNextWave  = 0;
@@ -226,7 +235,7 @@ void LevelC::update(float deltaTime)
     mLevelTime += deltaTime;
     while (mNextWave < mWaveCount && mLevelTime >= mWaves[mNextWave].time)
     {
-        spawnCats(mWaves[mNextWave].count);
+        spawnCats(mWaves[mNextWave].count, mWaves[mNextWave].type);
         mNextWave++;
     }
 
@@ -255,7 +264,7 @@ void LevelC::update(float deltaTime)
             cat->deactivate();                  // hungry cat walked off left
             mGameState.gameOver = true;
         }
-        else if (state == WALKING)
+        else if  (state == WALKING && cat->getMovement().y == 0.0f)
         {
             Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
             int col, row;
@@ -390,7 +399,7 @@ void LevelC::handleInput()
     //     return;
     // }
     Vector2 mouse = GetMousePosition();
-    if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
+    // if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 
     // idle
     if (mDraggedCard == -1)
@@ -478,19 +487,22 @@ Entity *LevelC::plantFruit(int card, int col, int row)
 //     mGameState.cat->activate();
 // }
 
-void LevelC::spawnCats(int count)
+void LevelC::spawnCats(int count, int forcedType)
 {
     bool rowUsed[LEVEL_HEIGHT] = {};
 
     for (int n = 0; n < count; n++)
     {
-        // Pick a lane not already used in this wave (give up after 20 tries)
+        // Pick a lane not already used in this wave 
         int row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
         for (int tries = 0; rowUsed[row] && tries < 20; tries++)
             row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
         rowUsed[row] = true;
 
-        int type = GetRandomValue(0, CAT_TYPES - 1);
+        int type = (forcedType >= 0) ? forcedType : GetRandomValue(0, CAT_TYPES - 1);
+
+        // hopper climbs 2 rows, so it needs 2 free rows above its start
+        if (type == 2) row = GetRandomValue(FIRST_LANE_ROW + 2, LEVEL_HEIGHT - 2);
 
         for (Entity *cat : mGameState.cats[type])
         {
@@ -503,6 +515,7 @@ void LevelC::spawnCats(int count)
             cat->setPosition(pos);
             cat->setAIState(WALKING);
             cat->resetEating();
+            cat->resetHop();
             cat->activate();
             break;
         }
@@ -539,6 +552,8 @@ void LevelC::shutdown()
     mRedShader = {};
     UnloadMusicStream(mGameState.bgm);
     mGameState.bgm = {};
-    UnloadSound(mGameState.jumpSound);
-    mGameState.jumpSound = {};
+    UnloadSound(mGameState.eatSound);
+    mGameState.eatSound = {};
+    UnloadSound(mGameState.plantSound);
+    mGameState.plantSound = {};
 }

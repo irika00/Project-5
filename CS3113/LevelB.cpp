@@ -16,7 +16,6 @@ void LevelB::initialise()
     SetMusicVolume(mGameState.bgm, 0.33f);
     PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
-    mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
     mGameState.eatSound = LoadSound("assets/game/eat.wav");
     mGameState.plantSound = LoadSound("assets/game/plant.wav");
 
@@ -118,6 +117,8 @@ void LevelB::initialise()
         // { LEFT,  { 57, 58, 59, 60, 61, 62, 57, 58, 59, 60, 61, 62, 57, 58} },
         { LEFT,  { 57, 58, 59, 60, 61} },
         { RIGHT, { 71, 72, 73, 74, 75} },
+        { DOWN, { 29, 30, 31, 32, 33} },
+         {UP, { 43, 44, 45, 46, 47} }
     };
 
     for (int t = 0; t < CAT_TYPES; t++)
@@ -140,13 +141,19 @@ void LevelB::initialise()
     }
 
     
-    mWaves[0] = {  3.0f, 1 };
-    mWaves[1] = {  20.0f, 1};
-    mWaves[2] = { 40.0f, 1 };
-    mWaves[3] = { 60.0f, 2 };
-    mWaves[4] = { 70.0f, 2 };
+    // mWaves[0] = {  3.0f, 1 };
+    // mWaves[1] = {  20.0f, 1};
+    // mWaves[2] = { 40.0f, 1 };
+    // mWaves[3] = { 60.0f, 2 };
+    // mWaves[4] = { 70.0f, 2 };
     // mWaves[5] = { 80.0f, 2 };
+    mWaves[0] = {  3.0f, 1, 0 };   // cat1
+    mWaves[1] = { 20.0f, 1, 2 };   // hopper
+    mWaves[2] = { 40.0f, 1, 1 };   // cat2
+    mWaves[3] = { 60.0f, 1, 2 };   // hopper
+    mWaves[4] = { 70.0f, 1, 2 };   // hopper
     mWaveCount = 5;
+    
     mNextWave  = 0;
     mLevelTime = 0.0f;
     
@@ -184,70 +191,11 @@ void LevelB::update(float deltaTime)
     for (Entity *f : mGameState.cards[c].fruits)
         f->update(deltaTime, nullptr, nullptr, nullptr, 0);
 
-    
-
-    // if (mGameState.cat->isActive())
-    // {
-    //     mGameState.cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
-
-    //     if (mGameState.cat->getAIState() != WALKING) return;
-
-    //     // Which cell is the cat's nose in?
-    //     Vector2 nose = { mGameState.cat->getPosition().x - CAT_FRONT_OFFSET,
-    //                     mGameState.cat->getPosition().y };
-    //     int col, row;
-    //     if (!mGameState.map->pixelToCell(nose, &col, &row)) return;
-
-    //     Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
-    //     if (fruit != nullptr && fruit->isActive())
-    //     {
-    //         mGameState.cat->setAIState(EATING);     // cat stops
-    //         fruit->setAIState(EATING);    // fruit starts shaking
-    //     }
-    // }
-
-    // Entity *cat = mGameState.cat;
-
-    // if (cat->isActive())
-    // {
-    //     AIState before = cat->getAIState();
-    //     cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
-
-    //     if (before == EATING && cat->getAIState() == LEAVING)
-    //         mYarn += CAT_REWARD;
-
-    //     float   x     = cat->getPosition().x;
-    //     AIState state = cat->getAIState();
-
-    //     if (state == LEAVING && x > mGameState.map->getRightBoundary() + 120.0f)
-    //     {
-    //         cat->deactivate();    // full cat walked off right
-    //         mYarn += CAT_REWARD;
-    //     }
-    //     else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
-    //     {
-    //         cat->deactivate();                         // walked off left
-    //     }
-    //     else if (state == WALKING)
-    //     {
-    //         // Is there a fruit under the cat's nose?
-    //         Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
-    //         int col, row;
-
-    //         if (mGameState.map->pixelToCell(nose, &col, &row))
-    //         {
-    //             Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
-    //             if (fruit != nullptr && fruit->isActive())
-    //                 cat->startEating(fruit);
-    //         }
-    //     }
-    // }
-
     // wave
     mLevelTime += deltaTime;
     while (mNextWave < mWaveCount && mLevelTime >= mWaves[mNextWave].time)
     {
-        spawnCats(mWaves[mNextWave].count);
+        spawnCats(mWaves[mNextWave].count, mWaves[mNextWave].type);
         mNextWave++;
     }
 
@@ -276,7 +224,7 @@ void LevelB::update(float deltaTime)
             cat->deactivate();                  // hungry cat walked off left
             mGameState.gameOver = true;
         }
-        else if (state == WALKING)
+        else if (state == WALKING  && cat->getMovement().y == 0.0f)
         {
             Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
             int col, row;
@@ -411,7 +359,7 @@ void LevelB::handleInput()
     //     return;
     // }
     Vector2 mouse = GetMousePosition();
-    if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
+    // if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 
     // idle
     if (mDraggedCard == -1)
@@ -499,7 +447,7 @@ Entity *LevelB::plantFruit(int card, int col, int row)
 //     mGameState.cat->activate();
 // }
 
-void LevelB::spawnCats(int count)
+void LevelB::spawnCats(int count, int forcedType)
 {
     bool rowUsed[LEVEL_HEIGHT] = {};
 
@@ -511,8 +459,10 @@ void LevelB::spawnCats(int count)
             row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
         rowUsed[row] = true;
 
-        int type = GetRandomValue(0, CAT_TYPES - 1);
-        if (type == 2) row = GetRandomValue(FIRST_LANE_ROW + 1, LEVEL_HEIGHT - 2);
+        int type = (forcedType >= 0) ? forcedType : GetRandomValue(0, CAT_TYPES - 1);
+
+        // hopper climbs 2 rows, so it needs 2 free rows above its start
+        if (type == 2) row = GetRandomValue(FIRST_LANE_ROW + 2, LEVEL_HEIGHT - 2);
 
         for (Entity *cat : mGameState.cats[type])
         {
@@ -562,7 +512,9 @@ void LevelB::shutdown()
     mRedShader = {};
     UnloadMusicStream(mGameState.bgm);
     mGameState.bgm = {};
-    UnloadSound(mGameState.jumpSound);
-    mGameState.jumpSound = {};
+    UnloadSound(mGameState.eatSound);
+    mGameState.eatSound = {};
+    UnloadSound(mGameState.plantSound);
+    mGameState.plantSound = {};
 }
 

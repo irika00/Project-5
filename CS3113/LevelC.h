@@ -47,7 +47,7 @@ private:
     //     int       cost;
     //     Entity   *fruits[POOL_SIZE];   // this card's pre-made entities
     // };
-
+    struct SpawnWave { float time; int count; int type; };
     int  mDraggedCard = -1;            // -1 = not dragging
 
     Entity *mGrid[LEVEL_WIDTH * LEVEL_HEIGHT] = {};  // fruit in each cell or nullptr
@@ -88,6 +88,7 @@ public:
     void render() override;
     void shutdown() override;
     void handleInput() override;
+    void spawnCats(int count, int type = -1);
     
 };
 #endif // LEVELC_H
