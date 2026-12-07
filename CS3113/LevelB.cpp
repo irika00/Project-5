@@ -17,6 +17,8 @@ void LevelB::initialise()
     PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
+    mGameState.eatSound = LoadSound("assets/game/eat.wav");
+    mGameState.plantSound = LoadSound("assets/game/plant.wav");
 
     /* ----------- MAP ----------- */
     mGameState.map = new Map(
@@ -283,7 +285,12 @@ void LevelB::update(float deltaTime)
             {
                 Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
                 if (fruit != nullptr && fruit->isActive())
+                {
+                    PlaySound(mGameState.eatSound);
                     cat->startEating(fruit);
+                }
+                   
+
             }
         }
 
@@ -444,7 +451,11 @@ void LevelB::handleInput()
         {
             // Only spend yarn if planting actually succeeded
             if (plantFruit(mDraggedCard, col, row) != nullptr)
+            {
                 mYarn -= mGameState.cards[mDraggedCard].cost;
+                PlaySound(mGameState.plantSound);
+            }
+                
         }
 
         mDraggedCard = -1;

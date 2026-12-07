@@ -264,7 +264,11 @@ void LevelC::update(float deltaTime)
             {
                 Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
                 if (fruit != nullptr && fruit->isActive())
+                {
+                    PlaySound(mGameState.eatSound);
                     cat->startEating(fruit);
+                }
+                    
             }
         }
 
@@ -426,7 +430,11 @@ void LevelC::handleInput()
         {
             // Only spend yarn if planting actually succeeded
             if (plantFruit(mDraggedCard, col, row) != nullptr)
+            {
                 mYarn -= mGameState.cards[mDraggedCard].cost;
+                PlaySound(mGameState.plantSound);
+            }
+                
         }
 
         mDraggedCard = -1;
