@@ -83,25 +83,6 @@ void LevelA::initialise()
     mYarn        = 250;
     mYarnTimer   = 0.0f;
 
-
-
-    /* ----------- CAT ----------- */
-    // std::map<Direction, std::vector<int>> catAtlas = {
-    //     { LEFT,  { 57, 58, 59, 60, 61, 62 } },
-    //     { RIGHT, { 71, 72, 73, 74, 75, 76 } },
-    // };
-
-    // mGameState.cat = new Entity(
-    //     { 0.0f, 0.0f }, { 200.0f, 200.0f },
-    //     "assets/game/cat1.png", ATLAS, { 72, 14 }, catAtlas, NPC
-    // );
-    // mGameState.cat->setAIType(CAT);
-    // mGameState.cat->setSpeed(40);        
-    // mGameState.cat->setFrameSpeed(8);
-    // mGameState.cat->setHunger(4);   // bites needed before it leaves
-
-    // spawnCat();
-
     
     const char *catPaths[CAT_TYPES] = {
         "assets/game/cat1.png", "assets/game/cat2.png", "assets/game/cat3.png"
@@ -351,11 +332,7 @@ void LevelA::render()
 }
 void LevelA::handleInput()
 {
-    // if (!mStarted)
-    // {
-    //     if (IsKeyPressed(KEY_ENTER)) mStarted = true;
-    //     return;
-    // }
+
     Vector2 mouse = GetMousePosition();
     if (IsKeyPressed(KEY_SPACE)) spawnCats(1);
 
