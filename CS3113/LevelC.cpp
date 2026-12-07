@@ -291,13 +291,14 @@ void LevelC::update(float deltaTime)
     //win
     if (mNextWave >= mWaveCount && !mGameState.gameOver)
     {
-        bool anyCat = false;
+        bool anyHungry = false;
 
         for (int t = 0; t < CAT_TYPES; t++)
             for (Entity *cat : mGameState.cats[t])
-                if (cat->isActive()) anyCat = true;
+                if (cat->isActive() && cat->getAIState() != LEAVING)
+                    anyHungry = true;
 
-        if (!anyCat) mGameState.won = true;
+        if (!anyHungry) mGameState.won = true;
     }
 
     // Free the grid cell of any fruit that was eaten whole
