@@ -82,39 +82,6 @@ void Map::render()
     }
 }
 
-//not used
-bool Map::isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap)
-{
-    // *xOverlap = 0.0f;
-    // *yOverlap = 0.0f;
-
-    // if (position.x < mLeftBoundary || position.x > mRightBoundary ||
-    //     position.y < mTopBoundary  || position.y > mBottomBoundary)
-    //     return false;
-
-    // int tileXIndex = floor((position.x - mLeftBoundary) / mTileSize);
-    // int tileYIndex = floor((position.y - mTopBoundary) / mTileSize);
-
-    // if (tileXIndex < 0 || tileXIndex >= mMapColumns ||
-    //     tileYIndex < 0 || tileYIndex >= mMapRows)
-    //     return false;
-
-    // int tile = mLevelData[tileYIndex * mMapColumns + tileXIndex];
-    // if (tile == 0) return false;
-
-    // float tileCentreX = mLeftBoundary + tileXIndex * mTileSize + mTileSize / 2.0f;
-    // float tileCentreY = mTopBoundary + tileYIndex * mTileSize + mTileSize / 2.0f;
-
-    // /*
-    // When our collision probe touches a solid tile, we calculate how far the probe has penetrated into that tile along each axis — this is what we call the overlap. Each tile has a center point and a known half-size (half of mTileSize). By comparing the probe’s position to the tile’s center, we find how deep the probe is inside the tile: if the distance between them is smaller than the tile’s half-size, then the probe is overlapping. The overlap value (mTileSize / 2) - fabs(position - tileCenter) tells us exactly how much to push the entity back so that it sits flush against the tile’s edge without clipping inside. We calculate this separately for both the X and Y axes, which lets us resolve collisions in either direction — for example, preventing the player from sinking into the ground or walking through walls.
-    // */
-    // *xOverlap = fmaxf(0.0f, (mTileSize / 2.0f) - fabs(position.x - tileCentreX));
-    // *yOverlap = fmaxf(0.0f, (mTileSize / 2.0f) - fabs(position.y - tileCentreY));
-
-    return true;
-}
-
-
 //Returns false if outside the map.
 bool Map::pixelToCell(Vector2 pixel, int *col, int *row) const
 {
@@ -127,6 +94,8 @@ bool Map::pixelToCell(Vector2 pixel, int *col, int *row) const
     return true;
 }
 
+
+// Grid cell position to pixel position of the cell's CENTRE
 Vector2 Map::cellToPixel(int col, int row) const
 {
     return { mLeftBoundary + (col + 0.5f) * mTileSize,

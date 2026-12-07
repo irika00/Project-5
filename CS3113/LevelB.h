@@ -65,6 +65,7 @@ private:
     int   mWaveCount  = 0;
     int   mNextWave   = 0;
     float mLevelTime  = 0.0f;
+    Texture2D mBanner = {};
 
     void spawnCats(int count);
     // bool mStarted = false;

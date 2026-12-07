@@ -45,8 +45,6 @@ struct GameState
 
     Music bgm;
 
-    //ignore sound
-    Sound jumpSound;
     Sound deathSound;
     Sound eatSound;
     Sound plantSound;

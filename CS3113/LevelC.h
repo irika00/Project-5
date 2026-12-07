@@ -70,6 +70,7 @@ private:
     void spawnCats(int count);
     // bool mStarted = false;
     Shader mRedShader = {};
+    Texture2D mBanner = {};
 
 
 

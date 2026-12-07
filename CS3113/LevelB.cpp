@@ -11,6 +11,7 @@ void LevelB::initialise()
     // mStarted = false;
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
+    mBanner = LoadTexture("assets/game/level2.png");   
 
     mGameState.bgm = LoadMusicStream("assets/game/bgmusic.mp3");
     SetMusicVolume(mGameState.bgm, 0.33f);
@@ -326,7 +327,7 @@ void LevelB::render()
         );
     }
 
-    DrawText(TextFormat("Yarn: %d", mYarn), 260, 15, 30, WHITE);
+    DrawText(TextFormat("Yarn: %d", mYarn), 460, 15, 30, WHITE);
 
     // drag card
     if (mDraggedCard != -1)
@@ -349,6 +350,16 @@ void LevelB::render()
             { pos.x - card.rect.width / 2.0f, pos.y - card.rect.height / 2.0f,
               card.rect.width, card.rect.height },
             { 0.0f, 0.0f }, 0.0f, tint
+        );
+    }
+
+    if (mLevelTime < 4.0f)
+    {
+        DrawTexturePro(
+            mBanner,
+            { 0, 0, (float) mBanner.width, (float) mBanner.height },
+            { (1300 - 900) / 2.0f, 150, 900, 300 },
+            { 0, 0 }, 0.0f, WHITE
         );
     }
 }
@@ -517,5 +528,7 @@ void LevelB::shutdown()
     mGameState.eatSound = {};
     UnloadSound(mGameState.plantSound);
     mGameState.plantSound = {};
+    if (mBanner.id != 0) UnloadTexture(mBanner);
+    mBanner = {};
 }
 

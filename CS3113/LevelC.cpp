@@ -11,6 +11,7 @@ void LevelC::initialise()
     // mStarted = false;
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
+    mBanner = LoadTexture("assets/game/level3.png");
 
     mGameState.bgm = LoadMusicStream("assets/game/bgmusic.mp3");
     SetMusicVolume(mGameState.bgm, 0.33f);
@@ -172,64 +173,7 @@ void LevelC::update(float deltaTime)
     for (Entity *f : mGameState.cards[c].fruits)
         f->update(deltaTime, nullptr, nullptr, nullptr, 0);
 
-    
 
-    // if (mGameState.cat->isActive())
-    // {
-    //     mGameState.cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
-
-    //     if (mGameState.cat->getAIState() != WALKING) return;
-
-    //     // Which cell is the cat's nose in?
-    //     Vector2 nose = { mGameState.cat->getPosition().x - CAT_FRONT_OFFSET,
-    //                     mGameState.cat->getPosition().y };
-    //     int col, row;
-    //     if (!mGameState.map->pixelToCell(nose, &col, &row)) return;
-
-    //     Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
-    //     if (fruit != nullptr && fruit->isActive())
-    //     {
-    //         mGameState.cat->setAIState(EATING);     // cat stops
-    //         fruit->setAIState(EATING);    // fruit starts shaking
-    //     }
-    // }
-
-    // Entity *cat = mGameState.cat;
-
-    // if (cat->isActive())
-    // {
-    //     AIState before = cat->getAIState();
-    //     cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
-
-    //     if (before == EATING && cat->getAIState() == LEAVING)
-    //         mYarn += CAT_REWARD;
-
-    //     float   x     = cat->getPosition().x;
-    //     AIState state = cat->getAIState();
-
-    //     if (state == LEAVING && x > mGameState.map->getRightBoundary() + 120.0f)
-    //     {
-    //         cat->deactivate();    // full cat walked off right
-    //         mYarn += CAT_REWARD;
-    //     }
-    //     else if (state == WALKING && x < mGameState.map->getLeftBoundary() - 120.0f)
-    //     {
-    //         cat->deactivate();                         // walked off left
-    //     }
-    //     else if (state == WALKING)
-    //     {
-    //         // Is there a fruit under the cat's nose?
-    //         Vector2 nose = { x - CAT_FRONT_OFFSET, cat->getPosition().y };
-    //         int col, row;
-
-    //         if (mGameState.map->pixelToCell(nose, &col, &row))
-    //         {
-    //             Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
-    //             if (fruit != nullptr && fruit->isActive())
-    //                 cat->startEating(fruit);
-    //         }
-    //     }
-    // }
 
     // wave
     mLevelTime += deltaTime;
@@ -366,7 +310,17 @@ void LevelC::render()
         );
     }
 
-    DrawText(TextFormat("Yarn: %d", mYarn), 260, 15, 30, WHITE);
+    DrawText(TextFormat("Yarn: %d", mYarn), 460, 15, 30, WHITE);
+
+    if (mLevelTime < 4.0f)
+    {
+        DrawTexturePro(
+            mBanner,
+            { 0, 0, (float) mBanner.width, (float) mBanner.height },
+            { (1300 - 900) / 2.0f, 150, 900, 300 },
+            { 0, 0 }, 0.0f, WHITE
+        );
+    }
 
     // drag card
     if (mDraggedCard != -1)
@@ -476,18 +430,6 @@ Entity *LevelC::plantFruit(int card, int col, int row)
 }
 
 
-// void LevelC::spawnCat()
-// {
-//     int     row = GetRandomValue(FIRST_LANE_ROW, LEVEL_HEIGHT - 1);
-//     Vector2 pos = mGameState.map->cellToPixel(LEVEL_WIDTH - 1, row);
-//     pos.x = mGameState.map->getRightBoundary() - 40.0f;   // right edge
-
-//     mGameState.cat->setPosition(pos);
-//     mGameState.cat->setAIState(WALKING);
-//     mGameState.cat->resetEating();
-//     mGameState.cat->activate();
-// }
-
 void LevelC::spawnCats(int count, int forcedType)
 {
     bool rowUsed[LEVEL_HEIGHT] = {};
@@ -557,4 +499,6 @@ void LevelC::shutdown()
     mGameState.eatSound = {};
     UnloadSound(mGameState.plantSound);
     mGameState.plantSound = {};
+    if (mBanner.id != 0) UnloadTexture(mBanner);
+    mBanner = {};
 }

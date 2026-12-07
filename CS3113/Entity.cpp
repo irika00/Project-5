@@ -133,78 +133,78 @@ void Entity::checkCollisionX(
 
 void Entity::checkCollisionY(Map *map)
 {
-    if (map == nullptr) return;
+    // if (map == nullptr) return;
 
-    Vector2 topCentreProbe = { mPosition.x,
-                               mPosition.y - (mColliderDimensions.y / 2.0f) };
-    Vector2 topLeftProbe   = { mPosition.x - (mColliderDimensions.x / 2.0f),
-                               mPosition.y - (mColliderDimensions.y / 2.0f) };
-    Vector2 topRightProbe  = { mPosition.x + (mColliderDimensions.x / 2.0f),
-                               mPosition.y - (mColliderDimensions.y / 2.0f) };
+    // Vector2 topCentreProbe = { mPosition.x,
+    //                            mPosition.y - (mColliderDimensions.y / 2.0f) };
+    // Vector2 topLeftProbe   = { mPosition.x - (mColliderDimensions.x / 2.0f),
+    //                            mPosition.y - (mColliderDimensions.y / 2.0f) };
+    // Vector2 topRightProbe  = { mPosition.x + (mColliderDimensions.x / 2.0f),
+    //                            mPosition.y - (mColliderDimensions.y / 2.0f) };
 
-    Vector2 bottomCentreProbe = {
-        mPosition.x, mPosition.y + (mColliderDimensions.y / 2.0f)
-    };
-    Vector2 bottomLeftProbe  = { mPosition.x - (mColliderDimensions.x / 2.0f),
-                                 mPosition.y + (mColliderDimensions.y / 2.0f) };
-    Vector2 bottomRightProbe = { mPosition.x + (mColliderDimensions.x / 2.0f),
-                                 mPosition.y + (mColliderDimensions.y / 2.0f) };
+    // Vector2 bottomCentreProbe = {
+    //     mPosition.x, mPosition.y + (mColliderDimensions.y / 2.0f)
+    // };
+    // Vector2 bottomLeftProbe  = { mPosition.x - (mColliderDimensions.x / 2.0f),
+    //                              mPosition.y + (mColliderDimensions.y / 2.0f) };
+    // Vector2 bottomRightProbe = { mPosition.x + (mColliderDimensions.x / 2.0f),
+    //                              mPosition.y + (mColliderDimensions.y / 2.0f) };
 
-    float xOverlap = 0.0f;
-    float yOverlap = 0.0f;
+    // float xOverlap = 0.0f;
+    // float yOverlap = 0.0f;
 
-    // COLLISION ABOVE (jumping upward)
-    if ((map->isSolidTileAt(topCentreProbe, &xOverlap, &yOverlap) ||
-         map->isSolidTileAt(topLeftProbe, &xOverlap, &yOverlap) ||
-         map->isSolidTileAt(topRightProbe, &xOverlap, &yOverlap)) &&
-        mVelocity.y < 0.0f)
-    {
-        mPosition.y     += yOverlap; // push down
-        mVelocity.y      = 0.0f;
-        mIsCollidingTop  = true;
-    }
+    // // COLLISION ABOVE (jumping upward)
+    // if ((map->isSolidTileAt(topCentreProbe, &xOverlap, &yOverlap) ||
+    //      map->isSolidTileAt(topLeftProbe, &xOverlap, &yOverlap) ||
+    //      map->isSolidTileAt(topRightProbe, &xOverlap, &yOverlap)) &&
+    //     mVelocity.y < 0.0f)
+    // {
+    //     mPosition.y     += yOverlap; // push down
+    //     mVelocity.y      = 0.0f;
+    //     mIsCollidingTop  = true;
+    // }
 
-    // COLLISION BELOW (falling downward)
-    if ((map->isSolidTileAt(bottomCentreProbe, &xOverlap, &yOverlap) ||
-         map->isSolidTileAt(bottomLeftProbe, &xOverlap, &yOverlap) ||
-         map->isSolidTileAt(bottomRightProbe, &xOverlap, &yOverlap)) &&
-        mVelocity.y > 0.0f)
-    {
-        mPosition.y        -= yOverlap; // push up
-        mVelocity.y         = 0.0f;
-        mIsCollidingBottom  = true;
-    }
+    // // COLLISION BELOW (falling downward)
+    // if ((map->isSolidTileAt(bottomCentreProbe, &xOverlap, &yOverlap) ||
+    //      map->isSolidTileAt(bottomLeftProbe, &xOverlap, &yOverlap) ||
+    //      map->isSolidTileAt(bottomRightProbe, &xOverlap, &yOverlap)) &&
+    //     mVelocity.y > 0.0f)
+    // {
+    //     mPosition.y        -= yOverlap; // push up
+    //     mVelocity.y         = 0.0f;
+    //     mIsCollidingBottom  = true;
+    // }
 }
 
 void Entity::checkCollisionX(Map *map)
 {
-    if (map == nullptr) return;
+    // if (map == nullptr) return;
 
-    Vector2 leftCentreProbe  = { mPosition.x - (mColliderDimensions.x / 2.0f),
-                                 mPosition.y };
-    Vector2 rightCentreProbe = { mPosition.x + (mColliderDimensions.x / 2.0f),
-                                 mPosition.y };
+    // Vector2 leftCentreProbe  = { mPosition.x - (mColliderDimensions.x / 2.0f),
+    //                              mPosition.y };
+    // Vector2 rightCentreProbe = { mPosition.x + (mColliderDimensions.x / 2.0f),
+    //                              mPosition.y };
 
-    float xOverlap = 0.0f;
-    float yOverlap = 0.0f;
+    // float xOverlap = 0.0f;
+    // float yOverlap = 0.0f;
 
-    // COLLISION ON RIGHT (moving right)
-    if (map->isSolidTileAt(rightCentreProbe, &xOverlap, &yOverlap) &&
-        mVelocity.x > 0.0f && yOverlap >= 0.5f)
-    {
-        mPosition.x       -= xOverlap * 1.01f; // push left
-        mVelocity.x        = 0.0f;
-        mIsCollidingRight  = true;
-    }
+    // // COLLISION ON RIGHT (moving right)
+    // if (map->isSolidTileAt(rightCentreProbe, &xOverlap, &yOverlap) &&
+    //     mVelocity.x > 0.0f && yOverlap >= 0.5f)
+    // {
+    //     mPosition.x       -= xOverlap * 1.01f; // push left
+    //     mVelocity.x        = 0.0f;
+    //     mIsCollidingRight  = true;
+    // }
 
-    // COLLISION ON LEFT (moving left)
-    if (map->isSolidTileAt(leftCentreProbe, &xOverlap, &yOverlap) &&
-        mVelocity.x < 0.0f && yOverlap >= 0.5f)
-    {
-        mPosition.x      += xOverlap * 1.01f; // push right
-        mVelocity.x       = 0.0f;
-        mIsCollidingLeft  = true;
-    }
+    // // COLLISION ON LEFT (moving left)
+    // if (map->isSolidTileAt(leftCentreProbe, &xOverlap, &yOverlap) &&
+    //     mVelocity.x < 0.0f && yOverlap >= 0.5f)
+    // {
+    //     mPosition.x      += xOverlap * 1.01f; // push right
+    //     mVelocity.x       = 0.0f;
+    //     mIsCollidingLeft  = true;
+    // }
 }
 
 bool Entity::isColliding(Entity *other) const
