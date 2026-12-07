@@ -84,7 +84,7 @@ void LevelB::initialise()
 
     for (int i = 0; i < LEVEL_WIDTH * LEVEL_HEIGHT; i++) mGrid[i] = nullptr;
     mDraggedCard = -1;
-    mYarn        = 250;
+    mYarn        = 300;
     mYarnTimer   = 0.0f;
 
 
