@@ -151,7 +151,7 @@ void LevelB::initialise()
     mWaves[0] = {  3.0f, 1, 0 };   // cat1
     mWaves[1] = { 20.0f, 1, 2 };   // hopper
     mWaves[2] = { 40.0f, 1, 1 };   // cat2
-    mWaves[3] = { 60.0f, 1, 2 };   // hopper
+    mWaves[3] = { 60.0f, 1, 1 };   // hopper
     mWaves[4] = { 70.0f, 1, 2 };   // hopper
     mWaveCount = 5;
     
@@ -288,7 +288,7 @@ void LevelB::render()
         Vector2   centre = mGameState.map->cellToPixel(col, row);
         Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
                              tile, tile };
-        DrawRectangleLinesEx(cell, 3.0f, YELLOW);
+        DrawRectangleLinesEx(cell, 3.0f, WHITE);
     }
 
     // fruits

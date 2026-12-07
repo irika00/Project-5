@@ -130,7 +130,7 @@ void LevelC::initialise()
     // mWaves[3] = { 60.0f, 2 };
     // mWaves[4] = { 70.0f, 3 };
     mWaves[0] = {  3.0f, 2, 0 };  
-    mWaves[1] = { 20.0f, 1, 2 };   
+    mWaves[1] = { 20.0f, 2, 2 };   
     mWaves[2] = { 40.0f, 2, 1 };   
     mWaves[3] = { 60.0f, 2, 0 };   
     mWaves[4] = { 70.0f, 2, 2 };   
@@ -271,7 +271,7 @@ void LevelC::render()
         Vector2   centre = mGameState.map->cellToPixel(col, row);
         Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
                              tile, tile };
-        DrawRectangleLinesEx(cell, 3.0f, YELLOW);
+        DrawRectangleLinesEx(cell, 3.0f, WHITE);
     }
 
     // fruits

@@ -291,7 +291,7 @@ void LevelA::render()
         Vector2   centre = mGameState.map->cellToPixel(col, row);
         Rectangle cell   = { centre.x - tile / 2.0f, centre.y - tile / 2.0f,
                              tile, tile };
-        DrawRectangleLinesEx(cell, 3.0f, YELLOW);
+        DrawRectangleLinesEx(cell, 3.0f, WHITE);
     }
 
     for (int c = 0; c < CARD_COUNT; c++)
