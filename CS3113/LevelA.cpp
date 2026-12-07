@@ -142,7 +142,6 @@ void LevelA::initialise()
     mWaves[2] = { 40.0f, 1 };
     mWaves[3] = { 60.0f, 1 };
     mWaves[4] = { 70.0f, 2 };
-    // mWaves[5] = { 80.0f, 2 };
     mWaveCount = 5;
     mNextWave  = 0;
     mLevelTime = 0.0f;
@@ -152,23 +151,6 @@ void LevelA::initialise()
 void LevelA::update(float deltaTime)
 {
     UpdateMusicStream(mGameState.bgm);
-    // if (!mStarted) return;
-
-    // mGameState.xochitl->update(
-    //     deltaTime,      // delta time / fixed timestep
-    //     nullptr,        // player
-    //     mGameState.map, // map
-    //     nullptr,        // collidable entities
-    //     0               // col. entity count
-    // );
-
-    // mGameState.beet->update(
-    //     deltaTime,      // delta time / fixed timestep
-    //     nullptr,        // player
-    //     mGameState.map, // map
-    //     nullptr,        // collidable entities
-    //     0               // col. entity count
-    // );
 
     mYarnTimer += deltaTime;
     if (mYarnTimer >= 1.0f)
@@ -203,11 +185,6 @@ void LevelA::update(float deltaTime)
     {
         if (!cat->isActive()) continue;
 
-        // if (cat->getAIState() == EATING)
-        // {
-        //     PlaySound(mGameState.eatSound);
-            
-        // }
         AIState before = cat->getAIState();
 
         cat->update(deltaTime, nullptr, nullptr, nullptr, 0);

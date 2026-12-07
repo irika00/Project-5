@@ -310,7 +310,7 @@ void LevelC::render()
         );
     }
 
-    DrawText(TextFormat("Yarn: %d", mYarn), 460, 15, 30, WHITE);
+    DrawText(TextFormat("Yarn: %d", mYarn), 1100, 15, 30, WHITE);
 
     if (mLevelTime < 4.0f)
     {

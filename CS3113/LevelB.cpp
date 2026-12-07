@@ -327,7 +327,7 @@ void LevelB::render()
         );
     }
 
-    DrawText(TextFormat("Yarn: %d", mYarn), 460, 15, 30, WHITE);
+    DrawText(TextFormat("Yarn: %d", mYarn), 1100, 15, 30, WHITE);
 
     // drag card
     if (mDraggedCard != -1)
