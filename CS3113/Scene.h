@@ -48,6 +48,8 @@ struct GameState
     //ignore sound
     Sound jumpSound;
     Sound deathSound;
+    Sound eatSound;
+    Sound plantSound;
 
     SceneID nextSceneID;
     bool gameOver = false;

@@ -70,7 +70,12 @@ private:
     void spawnCats(int count);
     // bool mStarted = false;
     Shader mRedShader = {};
-
+    Texture2D mTip1 = {};
+    Texture2D mTip2 = {};
+    bool  mShowTip1 = true;
+    bool  mShowTip2 = false;
+    bool  mTip2Done = false;
+    float mTip2Start = 0.0f; 
 
 
 

@@ -9,6 +9,9 @@ void LevelA::initialise()
 {
     mGameState.gameOver = false;
     // mStarted = false;
+    mTip1 = LoadTexture("assets/game/tip1.png");
+    mTip2 = LoadTexture("assets/game/tip2.png");
+    mShowTip1 = true;
     mGameState.won = false;
     mGameState.nextSceneID = NO_SCENE;
 
@@ -17,6 +20,8 @@ void LevelA::initialise()
     PlayMusicStream(mGameState.bgm);
     mRedShader = LoadShader("shaders/vertex.glsl", "shaders/fragment.glsl");
     mGameState.jumpSound = LoadSound("assets/game/Dirt Jump.wav");
+    mGameState.eatSound = LoadSound("assets/game/eat.wav");
+    mGameState.plantSound = LoadSound("assets/game/plant.wav");
 
     /* ----------- MAP ----------- */
     mGameState.map = new Map(
@@ -171,10 +176,17 @@ void LevelA::update(float deltaTime)
         mYarn += 1;
     }
 
+    if (mShowTip2 && mLevelTime - mTip2Start > 6.0f)
+    {
+        mShowTip2 = false;
+        mTip2Done = true;
+    }
+
     for (int c = 0; c < CARD_COUNT; c++)
     for (Entity *f : mGameState.cards[c].fruits)
+    {
         f->update(deltaTime, nullptr, nullptr, nullptr, 0);
-
+    }
     
 
     // if (mGameState.cat->isActive())
@@ -248,8 +260,17 @@ void LevelA::update(float deltaTime)
     {
         if (!cat->isActive()) continue;
 
+        // if (cat->getAIState() == EATING)
+        // {
+        //     PlaySound(mGameState.eatSound);
+            
+        // }
         AIState before = cat->getAIState();
+
         cat->update(deltaTime, nullptr, nullptr, nullptr, 0);
+
+
+
 
         // Just got full: pay out immediately
         if (before == EATING && cat->getAIState() == LEAVING)
@@ -276,7 +297,17 @@ void LevelA::update(float deltaTime)
             {
                 Entity *fruit = mGrid[row * LEVEL_WIDTH + col];
                 if (fruit != nullptr && fruit->isActive())
+                {
+                    PlaySound(mGameState.eatSound);
+                    if (!mTip2Done) 
+                    { 
+                        mShowTip2 = true; 
+                        mTip2Start = mLevelTime; 
+                    }
                     cat->startEating(fruit);
+
+                }
+                    
             }
         }
 
@@ -315,8 +346,21 @@ void LevelA::render()
     ClearBackground(ColorFromHex(mBGColourHexCode));
 
     mGameState.map->render();
+    if (mShowTip1)
+    {
+        
+        DrawTexturePro(mTip1, { 0, 0, (float) mTip1.width, (float) mTip1.height },
+                   { 20, 70, 360, 110 }, { 0, 0 }, 0.0f, WHITE);
 
+    }
 
+    if (mShowTip2)
+    {
+        DrawTexturePro(mTip2, { 0, 0, (float) mTip2.width, (float) mTip2.height },
+                   { 830, 240, 420, 140 }, { 0, 0 }, 0.0f, WHITE);
+
+    }
+    
     //hover 
     int col, row;
     if (mGameState.map->pixelToCell(GetMousePosition(), &col, &row) &&
@@ -439,7 +483,12 @@ void LevelA::handleInput()
         {
             // Only spend yarn if planting actually succeeded
             if (plantFruit(mDraggedCard, col, row) != nullptr)
+            {
+                mShowTip1 = false;
                 mYarn -= mGameState.cards[mDraggedCard].cost;
+                PlaySound(mGameState.plantSound);
+            }
+                
         }
 
         mDraggedCard = -1;
@@ -546,4 +595,8 @@ void LevelA::shutdown()
     mGameState.bgm = {};
     UnloadSound(mGameState.jumpSound);
     mGameState.jumpSound = {};
+    UnloadSound(mGameState.plantSound);
+    mGameState.plantSound = {};
+    UnloadTexture(mTip1);
+    UnloadTexture(mTip2);
 }
